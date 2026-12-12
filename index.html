@@ -2371,15 +2371,23 @@ function drawLines(){
     g.marker=m;groups[k]=g;
   });
   drawLayer.addTo(map);
+  if(state.selectedId&&!state.editing&&byId(state.selectedId))dimAll(state.selectedId);
   map.off('click',hideTipOnMap);map.on('click',hideTipOnMap);
 }
 function hideTipOnMap(){hideTip(true)}
+// Stream mit Route ausgewählt: alle anderen Routen ausblenden, sonst nur abdunkeln
 function dimAll(id){
-  var r=byId(id),loc=r&&r.location?r.location.name:null;
-  Object.keys(lines).forEach(function(k){lines[k].setStyle({opacity:k===id?0:.28})});
+  var r=byId(id),loc=r&&r.location?r.location.name:null,solo=r&&hasRoute(r);
+  Object.keys(lines).forEach(function(k){
+    var l=lines[k];
+    if(solo||k===id){if(drawLayer&&drawLayer.hasLayer(l))drawLayer.removeLayer(l)}
+    else{if(drawLayer&&!drawLayer.hasLayer(l))drawLayer.addLayer(l);l.setStyle({opacity:.28})}
+  });
   Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(k===loc?1:.35)});
 }
+function showAllLines(){Object.keys(lines).forEach(function(k){if(drawLayer&&!drawLayer.hasLayer(lines[k]))drawLayer.addLayer(lines[k])})}
 function undimAll(){
+  showAllLines();
   Object.keys(lines).forEach(function(k){lines[k].setStyle({opacity:.6})});
   Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(1)});
 }
@@ -2898,6 +2906,7 @@ function openEditor(id){
       clips:JSON.parse(JSON.stringify(r.clipPos||{})),undo:[],mode:'pan',armed:null,dirty:false,saving:false,
       desc:(routeFor(id)&&routeFor(id).desc)||'',loc:r.location&&r.location.manual?{name:r.location.name,lat:r.location.lat,lng:r.location.lng}:null,armLoc:false,drafts:null,draftId:null,draftBusy:false,dname:''};
   state.editing=true;document.body.classList.add('editing');
+  showAllLines();
   Object.keys(lines).forEach(function(k){lines[k].setStyle({opacity:.12})});
   Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(.25)});
   edLayer=L.layerGroup().addTo(map);
