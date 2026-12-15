@@ -15,7 +15,7 @@ Karte der Streams von [naschiitaschii](https://www.twitch.tv/naschiitaschii): St
 - erfasst laufende Streams direkt (auch ohne öffentliches VOD),
 
 - holt neue Streams (VODs) und Clips von naschiitaschii über die offizielle Twitch-API,
-- prüft alle gespeicherten Clips: auf Twitch gelöschte werden entfernt, Aufrufe und Titel aktualisiert,
+- prüft alle gespeicherten Clips: auf Twitch gelöschte werden entfernt, Titel aktualisiert; Clip-Aufrufe werden bei jeder anderen Änderung mitgespeichert, sonst einmal pro Tag,
 - ordnet Clips über ihr VOD bzw. die Uhrzeit dem richtigen Stream zu,
 - setzt bei Ortsnamen im Titel (siehe `data/locations.json`) einen ungefähren Ort,
 - speichert alles in `data/streams.json`; die Seite lädt diese Datei beim Öffnen.

@@ -9,7 +9,7 @@ const own = log.filter(([a]) => a !== BOT);
 const bot = log.filter(([a]) => a === BOT);
 const stats = {
   first: log.map(([, d]) => d).sort()[0],            // erster Commit (YYYY-MM-DD)
-  changes: own.length,                               // Änderungen von Hand (Chris und Claude)
+  changes: own.length,                               // Änderungen von Hand (ohne Automatik)
   dataUpdates: bot.filter(([, , s]) => s.startsWith('Daten aktualisiert')).length,
   routes: bot.filter(([, , s]) => s.startsWith('Route gespeichert')).length,
   at: new Date().toISOString(),
