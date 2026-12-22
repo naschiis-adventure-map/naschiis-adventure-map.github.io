@@ -23,6 +23,10 @@
 <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-bubbles-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Startdaten schon anfordern, während der Rest der Seite noch lädt (siehe loadData) */
+if(location.protocol!=='file:'&&window.fetch)window.EARLY=['data/streams.start.json','data/routes.json'].map(function(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})});
+</script>
 <style>
 /* Schriften lokal (statt Google Fonts) – Quelle: Fontsource, SIL Open Font License */
 @font-face {
@@ -1356,7 +1360,7 @@ body{
    radial-gradient(1px 1px at 15% 88%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 95%,#fff8 50%,transparent 51%)}
 .collage{position:absolute;inset:-10px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;pointer-events:none;
   opacity:.55;filter:saturate(1.3) contrast(1.05)}
-.collage{background:#24132a url(collage.jpg) 50% 0/1800px auto repeat}
+.collage{background:#24132a url(collage.webp) 50% 0/1800px auto repeat}
 .rail .collage{background-size:1150px auto;background-position:28% 45%}
 .foot .collage{background-position:72% 78%}
 @media (max-width:820px){.collage{background-size:1300px auto}}
@@ -2064,6 +2068,47 @@ body:not(.dl) #hl{display:block;min-height:176px}
 .dbadge.live{color:#0f2a1c;background:#3ddc84}
 .dbadge.ed{color:#f2a65f;border:1px dashed #f2a65f}
 .drow.pub.cur{border-color:var(--accent)}
+
+/* Text in Kopf- und Fußleiste liegt immer auf dunklem Grund, damit Schnee, Wolken und Deko ihn nicht verdecken */
+.foot-in a,.foot-in #f-src{background:#1c0f21e0;border:1px solid #f5a9d62e;border-radius:999px;padding:1px 9px}
+.foot-in a:hover{border-color:var(--accent)}
+@media (min-width:821px){
+  .foot-in{gap:6px 8px}
+  .hero .sub{background:#1c0f21c7;border-radius:999px;padding:1px 12px}
+  .hero .upd:not(:empty){background:#1c0f21e0;color:#f1cfe6;padding:3px 9px;border-radius:999px;border:1px solid #f5a9d633}
+}
+/* Mehrere Orte in einem Kreis */
+.grp.multi{outline:2px solid #f5a9d6aa;outline-offset:3px}
+/* Filter und Sortierung: am Handy hinter einem Knopf neben der Suche */
+.fbox{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;min-width:0}
+.fbtn{display:none}
+@media (max-width:820px){
+  .tools{padding:8px 10px}
+  .qwrap{flex:1 1 0}
+  .fbtn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);font-weight:500}
+  .fbtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+  .fbtn b{min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11px/18px var(--f-mono);text-align:center}
+  .tools:not(.open) .fbox{display:none}
+  /* Fußleiste: eine Zeile mit den vier Links (Titel und Twitch-Link stehen schon oben, die Quelle auf der Karte) */
+  .foot-in{gap:4px 5px;padding:6px 6px}
+  .foot-in b,.foot-in #f-src,.foot-in #f-tw{display:none}
+  .foot-in a{padding:3px 8px}
+}
+/* Tablet im Hochformat: Karte oben, Liste unten (wie am Handy) */
+@media (min-width:821px) and (max-width:1100px) and (orientation:portrait){
+  body{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "app" "foot"}
+  .rail{display:none}
+  .app{row-gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--maph,minmax(220px,46%)) 24px minmax(0,1fr);grid-template-areas:"map" "grip" "panel"}
+  body.editing .app{grid-template-rows:minmax(200px,50%) 12px minmax(0,1fr)}
+  body.doc .app{grid-template-rows:var(--doch,minmax(0,1fr)) 24px var(--docl,minmax(110px,34%))}
+  body.presenting .app{grid-template-rows:minmax(0,1fr)!important}
+  .grip{grid-area:grip;display:flex;align-items:center;justify-content:center;cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+  .grip i{display:block;width:56px;height:6px;border-radius:999px;background:var(--accent);opacity:.75;box-shadow:0 0 0 3px #f5a9d62a}
+  body.editing .grip{visibility:hidden;pointer-events:none}
+  body.mapc:not(.doc):not(.editing) .map-wrap{visibility:hidden;border-width:0}
+  .totop{grid-area:panel;justify-self:end;margin:0 16px 14px 0}
+  #srt{flex:1 1 0}
+}
 </style>
 
 <header class="hero">
@@ -2101,7 +2146,7 @@ body:not(.dl) #hl{display:block;min-height:176px}
   <div class="grip" id="grip" role="separator" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-label="Karte und Liste verschieben" title="Ziehen: Liste hoch oder runter · Tippen: Karte ein-/ausblenden" tabindex="0"><i></i></div>
   <aside class="panel" id="panel" aria-label="Routen">
     <div id="v-list">
-      <div class="tools"><div class="qwrap"><input type="text" id="q" placeholder="Suchen: Titel, Ort, Datum, Clip" aria-label="Streams durchsuchen" autocomplete="off"><button type="button" id="qclear" class="qclear" aria-label="Suche löschen" title="Suche löschen" hidden>×</button></div><select id="flt" aria-label="Streams filtern"><option value="all">Alle</option><option value="loc">Mit Ort</option><option value="none">Ohne Ort</option><option value="route">Mit Route</option><option value="noroute">Ohne Route (Nur IRL)</option></select><select id="cat" aria-label="Nach Kategorie filtern"><option value="">Alle Kategorien</option></select><select id="srt" aria-label="Streams sortieren"><option value="new">Neueste zuerst</option><option value="old">Älteste zuerst</option><option value="time">Längste Streamzeit</option></select></div>
+      <div class="tools"><div class="qwrap"><input type="text" id="q" placeholder="Suchen: Titel, Ort, Datum, Clip" aria-label="Streams durchsuchen" autocomplete="off"><button type="button" id="qclear" class="qclear" aria-label="Suche löschen" title="Suche löschen" hidden>×</button></div><button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox"><span>Filter</span><b id="fbtn-n" hidden></b></button><div class="fbox" id="fbox"><select id="flt" aria-label="Streams filtern"><option value="all">Alle</option><option value="loc">Mit Ort</option><option value="none">Ohne Ort</option><option value="route">Mit Route</option><option value="noroute">Ohne Route (Nur IRL)</option></select><select id="cat" aria-label="Nach Kategorie filtern"><option value="">Alle Kategorien</option></select><select id="srt" aria-label="Streams sortieren"><option value="new">Neueste zuerst</option><option value="old">Älteste zuerst</option><option value="time">Längste Streamzeit</option></select></div></div>
       <div id="hl"></div>
       <div class="tools2"><button type="button" class="chipbtn" id="calbtn" aria-pressed="false">📅 <span>Kalender</span></button><button type="button" class="chipbtn" id="rndbtn">🎲 <span>Zufälliger Clip</span></button><p class="count mono" id="count"></p></div>
       <div id="memo"></div>
@@ -2130,7 +2175,7 @@ body:not(.dl) #hl{display:block;min-height:176px}
     <a href="anleitung.html" id="f-help" data-doc="anleitung">Anleitung</a>
     <a href="https://www.twitch.tv/naschiitaschii/about" target="_blank" rel="noopener noreferrer" title="Impressum auf der Twitch-Infoseite von naschiitaschii" id="f-imp">Impressum</a>
     <a href="datenschutz.html" id="f-ds" data-doc="datenschutz">Datenschutz</a>
-    <a href="https://www.twitch.tv/naschiitaschii" target="_blank" rel="noopener noreferrer">twitch.tv/naschiitaschii</a>
+    <a id="f-tw" href="https://www.twitch.tv/naschiitaschii" target="_blank" rel="noopener noreferrer">twitch.tv/naschiitaschii</a>
     <span id="f-src">Daten: Twitch · Karte: © OpenStreetMap</span>
     <a href="changelog.html" id="f-log" data-doc="changelog">Changelog</a>
   </div>
@@ -2281,12 +2326,15 @@ function isHome(name){return /castle/i.test(name||'')}
 function byId(id){return state.routes.filter(function(r){return r.id===id})[0]}
 
 /* ---------- Karte ---------- */
+// Kacheln erst laden, wenn der endgültige Ausschnitt feststeht (sonst werden sie für die Startposition umsonst geholt)
+var OSM=null;
+function addTiles(){if(OSM&&!map.hasLayer(OSM))OSM.addTo(map)}
 function initMap(){
   map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false});
   map.attributionControl.setPrefix(false);
   // OpenStreetMap-Kacheln: kostenlos, ohne API-Key. Per CSS-Filter abgedunkelt.
   var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'osm-dark',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'+T('-Mitwirkende',' contributors')});
-  osm.addTo(map); // immer Straßenkarte; die eingebettete Umrisskarte liegt nur als Rückfall darunter
+  OSM=osm; // immer Straßenkarte; die eingebettete Umrisskarte liegt nur als Rückfall darunter
   // Eingebettete Grundkarte (Natural Earth, Länder): liegt unter den Kacheln und ist sichtbar, wenn keine Kacheln laden
   map.createPane('base');map.getPane('base').style.zIndex=150;
   var cs=getComputedStyle(document.documentElement);
@@ -2295,7 +2343,8 @@ function initMap(){
   CITIES.forEach(function(c){L.marker([c[1],c[2]],{pane:'base',interactive:false,keyboard:false,icon:L.divIcon({className:'city',html:'<i></i><span>'+esc(LANG==='en'&&CITY_EN[c[0]]||c[0])+'</span>',iconSize:[0,0]})}).addTo(map)});
   selGroup=L.layerGroup().addTo(map);
   drawKevin();
-  map.setView([53.55,9.99],12);
+  map.setView([51,9],5);
+  map.on('zoomend',drawGroups);
   // Nicht weiter herauszoomen, als die Weltkarte den Kartenbereich füllt; nicht über die Pole hinaus schieben
   map.setMaxBounds([[-85.05,-200],[85.05,200]]);map.options.maxBoundsViscosity=1;
   // etwas Luft lassen: eine halbe Stufe weiter heraus als „Welt füllt die Karte“
@@ -2334,7 +2383,7 @@ function groupList(){
 function shortDate(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0].slice(2)}
 function groupHtml(g){
   var max=12,rows=g.items.slice(0,max).map(function(r){
-    return '<button type="button" class="gp-item" data-id="'+esc(r.id)+'"><span class="gp-d">'+shortDate(r.date)+'</span><span class="gp-t">'+esc(r.title)+'</span><span class="gp-m">'+esc(fmtDur(r.durationMin))+((r.clips||[]).length?' · '+r.clips.length+' Clips':'')+'</span></button>'}).join('');
+    return '<button type="button" class="gp-item" data-id="'+esc(r.id)+'"><span class="gp-d">'+shortDate(r.date)+'</span><span class="gp-t">'+esc(r.title)+'</span><span class="gp-m">'+esc(fmtDur(r.durationMin))+(clipN(r)?' · '+clipN(r)+' Clips':'')+'</span></button>'}).join('');
   var mins=g.items.reduce(function(s,r){return s+r.durationMin},0);
   return '<div class="gp-h"><b>'+esc(g.name)+'</b><span>'+g.items.length+(g.items.length===1?' Stream':' Streams')+' · '+(mins/60).toLocaleString(LOC,{maximumFractionDigits:1})+T(' Std.',' h')+'</span></div>'+
     '<div class="gp-l">'+rows+'</div>'+(g.items.length>max?'<button type="button" class="gp-all" data-loc="'+esc(g.name)+'">'+T('Alle '+g.items.length+' in der Liste zeigen →','Show all '+g.items.length+' in the list →')+'</button>':(g.items.length>1?'<button type="button" class="gp-all" data-loc="'+esc(g.name)+'">'+T('In der Liste zeigen →','Show in the list →')+'</button>':''));
@@ -2348,28 +2397,65 @@ function showGroup(g){
   el.addEventListener('mouseenter',function(){clearTimeout(tipTimer)});el.addEventListener('mouseleave',function(){hideTip()});
 }
 function showInList(name){hideTip(true);listScroll=0;lastCard=null;setQuery(name);if(state.selectedId)deselect();else showView('list')}
+// Ortsblasen: Orte, deren Kreise sich in der aktuellen Zoomstufe überdecken, werden zu einem Kreis zusammengefasst
+var grpLayer=null,grpNodes=[],GRP_SIG='',GRP_OP=function(){return 1};
+function grpSize(n){return Math.round(26+Math.min(n,25)*1.3)}
+function groupNodes(){
+  var z=map.getZoom(),out=[];
+  Object.keys(groups).sort(function(a,b){return groups[b].items.length-groups[a].items.length}).forEach(function(k){
+    var g=groups[k],p=map.project([g.lat,g.lng],z);g.size=grpSize(g.items.length);
+    out.push({parts:[g],n:g.items.length,p:p,size:g.size,home:isHome(k)});
+  });
+  if(z>=15)return out;
+  for(var again=true;again;){
+    again=false;
+    for(var i=0;i<out.length&&!again;i++)for(var j=i+1;j<out.length;j++){
+      var a=out[i],b=out[j];if(a.home||b.home||a.p.distanceTo(b.p)>=(a.size+b.size)/2)continue;
+      var n=a.n+b.n;a.p=L.point((a.p.x*a.n+b.p.x*b.n)/n,(a.p.y*a.n+b.p.y*b.n)/n);
+      a.n=n;a.parts=a.parts.concat(b.parts);a.size=grpSize(n);out.splice(j,1);again=true;break;
+    }
+  }
+  return out;
+}
+function drawGroups(){
+  var nodes=groupNodes(),sig=nodes.map(function(x){return x.parts.map(function(g){return g.name}).join('+')}).join('|');
+  if(sig===GRP_SIG)return;GRP_SIG=sig;hideTip(true);
+  if(grpLayer)map.removeLayer(grpLayer);grpLayer=L.layerGroup();grpNodes=nodes;
+  nodes.forEach(function(x){
+    var g=x.parts[0],n=x.n,multi=x.parts.length>1,home=x.home;
+    var names=x.parts.map(function(q){return q.name.split(',')[0]});
+    var ttlM=multi?n+' Streams · '+names.slice(0,4).join(', ')+(names.length>4?' +'+(names.length-4):'')+T(' – antippen zum Heranzoomen',' – tap to zoom in'):g.name+' · '+n+' Streams';
+    var ll=multi?map.unproject(x.p,map.getZoom()):[g.lat,g.lng];
+    var m=L.marker(ll,{keyboard:true,title:ttlM,riseOnHover:true,zIndexOffset:home?-1000:0,
+      icon:home?L.divIcon({className:'grp-wrap',html:'<div class="castle"><svg class="isle" viewBox="0 0 180 96" aria-hidden="true"><ellipse cx="90" cy="52" rx="86" ry="40" fill="none" stroke="#5d7a80" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 7"/><path d="M14 52c4-14 22-24 44-27 14-2 22-8 38-7 20 1 30 7 46 10 16 4 26 12 26 24 0 12-12 20-30 25-16 4-30 3-46 6-18 3-34 1-50-4-18-6-31-14-28-27z" fill="#4b3f2e"/><path d="M28 52c4-11 18-18 36-21 12-2 20-7 33-6 17 1 25 6 38 9 13 3 21 10 20 19-1 9-11 15-26 18-14 3-26 2-40 4-15 2-28 1-41-3-14-5-23-11-20-20z" fill="#2f4628"/><g fill="#3d5a31"><circle cx="40" cy="58" r="6"/><circle cx="49" cy="63" r="5"/><circle cx="136" cy="55" r="6"/><circle cx="146" cy="60" r="4.5"/><circle cx="128" cy="64" r="4"/></g></svg><span class="sd sd2"></span><span class="sd sd3"></span><img src="castle.webp" alt="" width="76" height="80" decoding="async"><span class="sd sd1"></span><span class="sd sd4"></span><span class="sd sd5"></span><span class="sd sd6"></span><span class="sd sd7"></span><span class="sd sd8"></span><span class="sd sd9"></span><span class="sbats"><i>🦇</i><i>🦇</i></span><span class="smoon moon" style="--s:44px"></span><span class="sfog"></span><b>'+n+'</b></div>',iconSize:[76,80],iconAnchor:[38,60]})
+               :L.divIcon({className:'grp-wrap',html:'<div class="grp'+(multi?' multi':'')+'" style="width:'+x.size+'px;height:'+x.size+'px">'+n+'</div>',iconSize:[x.size,x.size],iconAnchor:[x.size/2,x.size/2]})}).addTo(grpLayer);
+    if(multi){
+      var zoomIn=function(){if(state.editing)return;
+        var b=L.latLngBounds(x.parts.map(function(q){return [q.lat,q.lng]})),z=Math.min(16,Math.max(map.getZoom()+1,map.getBoundsZoom(b,false,L.point(60,60))));
+        map.setView(b.getCenter(),z,{animate:!reduceMotion})};
+      m.on('click',zoomIn);m.on('keypress',function(e){if(e.originalEvent.key==='Enter')zoomIn()});
+    }else{
+      if(canHover){m.on('mouseover',function(){showGroup(g)});m.on('mouseout',function(){hideTip()})}
+      m.on('click',function(){if(state.editing)return;if(n===1){hideTip(true);select(g.items[0].id)}else showGroup(g)});
+      m.on('keypress',function(e){if(e.originalEvent.key==='Enter')showGroup(g)});
+    }
+    x.marker=m;
+  });
+  grpLayer.addTo(map);fadeGroups();
+}
+// Deckkraft der Kreise: op(Ortsname) → 0…1, bei zusammengefassten Orten zählt der stärkste
+function fadeGroups(op){if(op)GRP_OP=op;grpNodes.forEach(function(x){x.marker.setOpacity(Math.max.apply(null,x.parts.map(function(g){return GRP_OP(g.name)})))})}
 // Linien und Ortsblasen erst sammeln und dann auf einmal in die Karte setzen (weniger Neuberechnungen)
 var drawLayer=null;
 function drawLines(){
-  if(drawLayer)map.removeLayer(drawLayer);drawLayer=L.layerGroup();lines={};groups={};hideTip(true);
+  if(drawLayer)map.removeLayer(drawLayer);drawLayer=L.layerGroup();lines={};hideTip(true);
   state.routes.forEach(function(r){
     if(!hasRoute(r))return;
     var l=L.polyline(segsOf(r.points,r.breaks),{color:'#f5a9d6',weight:3,opacity:.6,lineCap:'round',lineJoin:'round'}).addTo(drawLayer);
     l.on('click',function(){if(!state.editing)select(r.id)});
     lines[r.id]=l;
   });
-  var gl=groupList();
-  Object.keys(gl).forEach(function(k){
-    var g=gl[k],n=g.items.length;g.size=Math.round(26+Math.min(n,25)*1.3);
-    var home=isHome(g.name);
-    var m=L.marker([g.lat,g.lng],{keyboard:true,title:g.name+' · '+n+' Streams',riseOnHover:true,zIndexOffset:home?-1000:0,
-      icon:home?L.divIcon({className:'grp-wrap',html:'<div class="castle"><svg class="isle" viewBox="0 0 180 96" aria-hidden="true"><ellipse cx="90" cy="52" rx="86" ry="40" fill="none" stroke="#5d7a80" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 7"/><path d="M14 52c4-14 22-24 44-27 14-2 22-8 38-7 20 1 30 7 46 10 16 4 26 12 26 24 0 12-12 20-30 25-16 4-30 3-46 6-18 3-34 1-50-4-18-6-31-14-28-27z" fill="#4b3f2e"/><path d="M28 52c4-11 18-18 36-21 12-2 20-7 33-6 17 1 25 6 38 9 13 3 21 10 20 19-1 9-11 15-26 18-14 3-26 2-40 4-15 2-28 1-41-3-14-5-23-11-20-20z" fill="#2f4628"/><g fill="#3d5a31"><circle cx="40" cy="58" r="6"/><circle cx="49" cy="63" r="5"/><circle cx="136" cy="55" r="6"/><circle cx="146" cy="60" r="4.5"/><circle cx="128" cy="64" r="4"/></g></svg><span class="sd sd2"></span><span class="sd sd3"></span><img src="castle.webp" alt="" width="76" height="80" decoding="async"><span class="sd sd1"></span><span class="sd sd4"></span><span class="sd sd5"></span><span class="sd sd6"></span><span class="sd sd7"></span><span class="sd sd8"></span><span class="sd sd9"></span><span class="sbats"><i>🦇</i><i>🦇</i></span><span class="smoon moon" style="--s:44px"></span><span class="sfog"></span><b>'+n+'</b></div>',iconSize:[76,80],iconAnchor:[38,60]})
-               :L.divIcon({className:'grp-wrap',html:'<div class="grp" style="width:'+g.size+'px;height:'+g.size+'px">'+n+'</div>',iconSize:[g.size,g.size],iconAnchor:[g.size/2,g.size/2]})}).addTo(drawLayer);
-    if(canHover){m.on('mouseover',function(){showGroup(g)});m.on('mouseout',function(){hideTip()})}
-    m.on('click',function(){if(state.editing)return;if(n===1){hideTip(true);select(g.items[0].id)}else showGroup(g)});
-    m.on('keypress',function(e){if(e.originalEvent.key==='Enter')showGroup(g)});
-    g.marker=m;groups[k]=g;
-  });
+  groups=groupList();GRP_SIG='';drawGroups();
   drawLayer.addTo(map);
   if(state.selectedId&&!state.editing&&byId(state.selectedId))dimAll(state.selectedId);
   map.off('click',hideTipOnMap);map.on('click',hideTipOnMap);
@@ -2383,13 +2469,13 @@ function dimAll(id){
     if(solo||k===id){if(drawLayer&&drawLayer.hasLayer(l))drawLayer.removeLayer(l)}
     else{if(drawLayer&&!drawLayer.hasLayer(l))drawLayer.addLayer(l);l.setStyle({opacity:.28})}
   });
-  Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(k===loc?1:.35)});
+  fadeGroups(function(k){return k===loc?1:.35});
 }
 function showAllLines(){Object.keys(lines).forEach(function(k){if(drawLayer&&!drawLayer.hasLayer(lines[k]))drawLayer.addLayer(lines[k])})}
 function undimAll(){
   showAllLines();
   Object.keys(lines).forEach(function(k){lines[k].setStyle({opacity:.6})});
-  Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(1)});
+  fadeGroups(function(){return 1});
 }
 function allBounds(){var pts=[];state.routes.forEach(function(r){if(hasRoute(r))pts=pts.concat(r.points);else if(r.location)pts.push([r.location.lat,r.location.lng])});return pts.length?L.latLngBounds(pts):null}
 function fitAll(){var b=allBounds();if(b)map.fitBounds(b,{padding:[40,40],maxZoom:13,animate:false})}
@@ -2439,7 +2525,7 @@ function showView(v){
 }
 var lastCard=null;
 function renderStats(){
-  var min=0,clips=0,places={};state.routes.forEach(function(r){min+=r.durationMin;clips+=(r.clips||[]).length;if(r.location)places[r.location.name.split(',')[0]]=1});
+  var min=0,clips=0,places={};state.routes.forEach(function(r){min+=r.durationMin;clips+=clipN(r);if(r.location)places[r.location.name.split(',')[0]]=1});
   var f=function(n){return n.toLocaleString(LOC,{maximumFractionDigits:1})};
   $('#stats').innerHTML='<div><b>'+f(state.routes.length)+'</b><small>Streams</small></div><div><b>'+f(min/60)+'</b><small>'+T('Stunden','Hours')+'</small></div><div><b>'+f(clips)+'</b><small>Clips</small></div>';
   renderCats();
@@ -2453,7 +2539,7 @@ function cardHTML(r){
     return '<button type="button" class="card'+(side?' has-thumb':'')+'" data-id="'+esc(r.id)+'" aria-pressed="'+(r.id===state.selectedId)+'"><span class="cbody">'+
       '<div class="d"><span class="dot" style="background:'+r.color+'"></span>'+esc(fmtDateShort(r.date))+' · '+esc(r.start||'')+liveTag(r)+routeTag(r)+vodTag(r)+'</div>'+
       '<h3>'+esc(ttl(r))+'</h3>'+
-      '<div class="m mm"><span class="m1">'+esc(fmtDur(r.durationMin))+((r.clips||[]).length?' · '+r.clips.length+(r.clips.length===1?' Clip':' Clips'):'')+(function(){var n=q.length>=2?(r.clips||[]).filter(function(c){return clipMatch(c,q)}).length:0;return n?' · <span class="hl">🎬 '+n+T(' passend',' matching')+'</span>':''})()+'</span>'+(r.location?'<span class="m2" title="'+esc(r.location.name)+'">'+(r.location.home?'🏰':'📍')+' '+esc(r.location.name)+'</span>':'')+'</div></span>'+side+'</button>';
+      '<div class="m mm"><span class="m1">'+esc(fmtDur(r.durationMin))+(clipN(r)?' · '+clipN(r)+(clipN(r)===1?' Clip':' Clips'):'')+(function(){var n=q.length>=2?(r.clips||[]).filter(function(c){return clipMatch(c,q)}).length:0;return n?' · <span class="hl">🎬 '+n+T(' passend',' matching')+'</span>':''})()+'</span>'+(r.location?'<span class="m2" title="'+esc(r.location.name)+'">'+(r.location.home?'🏰':'📍')+' '+esc(r.location.name)+'</span>':'')+'</div></span>'+side+'</button>';
   }
 function listMore(){
   var rows=LIST.rows,from=LIST.n;if(from>=rows.length)return;
@@ -2494,7 +2580,7 @@ function renderList(){
     if(d)return d;
     return key(a)<key(b)?1:key(a)>key(b)?-1:0;
   });
-  state.rows=rows;
+  state.rows=rows;filterCount();
   var hits=[];
   if(q.length>=2)rows.forEach(function(r){(r.clips||[]).forEach(function(c){if(clipMatch(c,q))hits.push({c:c,r:r})})});
   // Sortierung der Clip-Treffer: eigene Wahl oder passend zur Stream-Sortierung (Neueste/Älteste, bei „Längste“ nach Aufrufen)
@@ -2521,7 +2607,7 @@ state.tab='all';
 function hlPick(){
   var now=Date.now(),cand=state.routes.filter(function(r){return hasRoute(r)&&isOut(r)});
   var fav=cand.filter(function(r){return r.fav}).sort(function(a,b){return a.date<b.date?1:-1});
-  var score=function(r){var v=(r.clips||[]).reduce(function(a,c){return a+(c.views||0)},0),age=(now-new Date(r.date+'T12:00:00').getTime())/864e5;return v/(1+Math.max(0,age)/120)};
+  var score=function(r){var v=r.nv!=null?r.nv:(r.clips||[]).reduce(function(a,c){return a+(c.views||0)},0),age=(now-new Date(r.date+'T12:00:00').getTime())/864e5;return v/(1+Math.max(0,age)/120)};
   var auto=cand.filter(function(r){return !r.fav}).sort(function(a,b){return score(b)-score(a)});
   return fav.concat(auto).slice(0,4);
 }
@@ -2630,6 +2716,7 @@ $('#cal').addEventListener('keydown',function(e){var c=e.target.closest('[data-d
 
 /* ---------- Zufälliger Clip ---------- */
 function randomClip(){
+  if(!CLIPS_FULL){whenClips(randomClip);return}
   var all=[];state.routes.forEach(function(r){(r.clips||[]).forEach(function(c){if(slugOf(c.url))all.push([c,r])})});
   if(!all.length)return;
   var p=all[Math.floor(Math.random()*all.length)];
@@ -2637,7 +2724,7 @@ function randomClip(){
 }
 
 /* Foto-Collage aus Clip-Thumbnails für Header, rechten Rahmen und Fußleiste */
-// Collage: ein fertiges Bild (collage.jpg), das einmal pro Woche automatisch neu gebaut wird
+// Collage: ein fertiges Bild (collage.webp), das einmal pro Woche automatisch neu gebaut wird
 // Läuft der Stream gerade, zeigt die Karte das aktuelle Twitch-Vorschaubild (wird mit dem LIVE-Check alle 2 Min. erneuert)
 var LIVE_ON=null,LIVE_T=Date.now();
 function livePreview(){return 'https://static-cdn.jtvnw.net/previews-ttv/live_user_'+CHANNEL+'-440x248.jpg?t='+LIVE_T}
@@ -2681,7 +2768,7 @@ function renderDetail(r){
     '<button type="button" class="back" id="back">'+T('← Alle Streams','← All streams')+'</button>'+
     '<div class="when"><span class="dot" style="background:'+r.color+'"></span>'+esc(fmtDate(r.date))+catTag(r)+routeTag(r)+'</div>'+
     '<h2>'+esc(ttl(r))+'</h2>'+(CL[0]&&CL[0].thumb&&safeUrl(CL[0].thumb)?'<a class="hero-thumb" href="'+esc(safeUrl(CL[0].url))+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(safeUrl(CL[0].thumb))+'" alt="" loading="lazy" onerror="this.parentNode.remove()"><span>▶ Top-Clip: '+esc(CL[0].title)+(CL[0].views!=null?' · '+CL[0].views.toLocaleString(LOC)+' '+T('Aufrufe','views'):'')+'</span></a>':(r.live&&LIVE_ON!==false?'<a class="hero-thumb" data-live="1" href="https://www.twitch.tv/'+CHANNEL+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(livePreview())+'" alt="" onerror="this.parentNode.remove()"><span>● LIVE · '+T('Jetzt live ansehen','Watch live now')+'</span></a>':''))+
-    '<div class="facts'+(hasRoute(r)?' f4':'')+'"><div><b>'+esc(fmtDur(r.durationMin))+'</b><small>'+T('Dauer','Duration')+'</small></div><div><b>'+esc(r.start||'–')+(r.start?'–'+addMin(r.start,r.durationMin):'')+'</b><small>'+T('Uhrzeit','Time')+'</small></div><div><b>'+CL.length.toLocaleString(LOC)+'</b><small>Clips</small></div>'+(hasRoute(r)?'<div><b>'+fmtKm(dist(r.points,r.breaks)).replace(' km','')+'</b><small>'+T('km unterwegs','km walked')+'</small></div>':'')+
+    '<div class="facts'+(hasRoute(r)?' f4':'')+'"><div><b>'+esc(fmtDur(r.durationMin))+'</b><small>'+T('Dauer','Duration')+'</small></div><div><b>'+esc(r.start||'–')+(r.start?'–'+addMin(r.start,r.durationMin):'')+'</b><small>'+T('Uhrzeit','Time')+'</small></div><div><b>'+clipN(r).toLocaleString(LOC)+'</b><small>Clips</small></div>'+(hasRoute(r)?'<div><b>'+fmtKm(dist(r.points,r.breaks)).replace(' km','')+'</b><small>'+T('km unterwegs','km walked')+'</small></div>':'')+
     '</div>'+
     (r.live&&LIVE_ON!==false?'<button type="button" class="btn vodbtn livebtn" id="liveopen">'+liveBtnLabel(r)+'</button>':'')+
     (r.vod?'<button type="button" class="btn vodbtn" id="vodopen">'+vodBtnLabel(r)+'</button>':'')+
@@ -2689,7 +2776,7 @@ function renderDetail(r){
     routeInfo+
     (r.desc?'<p class="desc">'+esc(r.desc)+'</p>':'')+
     (stops?'<div class="sec"><h3>'+T('Stationen','Stops')+'</h3><ol class="stops">'+stops+'</ol></div>':'')+
-    '<div class="sec"><h3 class="cliph">Clips'+(CL.length?' · '+CL.length:'')+(CL.length>1?'<span class="seg" role="group" aria-label="'+T('Clips sortieren','Sort clips')+'"><button type="button" data-csort="time" aria-pressed="'+chrono+'">'+T('Chronologisch','Chronological')+'</button><button type="button" data-csort="top" aria-pressed="'+!chrono+'">'+T('Beliebteste','Most viewed')+'</button></span>':'')+'</h3>'+(clips?'<div class="clips">'+clips+'</div>':'<p class="note">'+T('Zu diesem Stream gibt es keine Clips.','There are no clips for this stream.')+' <a href="https://www.twitch.tv/'+CHANNEL+'/clips?filter=clips&range=all" target="_blank" rel="noopener noreferrer">'+T('Clips auf Twitch ansehen ↗','View clips on Twitch ↗')+'</a></p>')+'</div>'+
+    '<div class="sec"><h3 class="cliph">Clips'+(CL.length?' · '+clipN(r):'')+(CL.length>1?'<span class="seg" role="group" aria-label="'+T('Clips sortieren','Sort clips')+'"><button type="button" data-csort="time" aria-pressed="'+chrono+'">'+T('Chronologisch','Chronological')+'</button><button type="button" data-csort="top" aria-pressed="'+!chrono+'">'+T('Beliebteste','Most viewed')+'</button></span>':'')+'</h3>'+(clips?'<div class="clips">'+clips+(CL.length<clipN(r)?'<p class="note">'+T('Weitere Clips werden geladen …','Loading more clips …')+'</p>':'')+'</div>':'<p class="note">'+T('Zu diesem Stream gibt es keine Clips.','There are no clips for this stream.')+' <a href="https://www.twitch.tv/'+CHANNEL+'/clips?filter=clips&range=all" target="_blank" rel="noopener noreferrer">'+T('Clips auf Twitch ansehen ↗','View clips on Twitch ↗')+'</a></p>')+'</div>'+
     '<div class="actions">'+
     (canEdit(state.user)?'<button type="button" class="btn primary" id="redit">'+(hasRoute(r)?T('Route bearbeiten','Edit route'):T('Route zeichnen','Draw route'))+'</button>':'')+'</div>'+
     (CL.length?'<p class="note src-note">'+[CL.length?'Clips: Twitch, '+(chrono?T('vom Streamanfang bis zum Ende','from start to end of stream'):T('nach Aufrufen sortiert','sorted by views')):''].filter(Boolean).join(' · ')+'</p>':'');
@@ -2856,9 +2943,9 @@ function drawLinePair(p,group){
 
 /* ---------- Routen: Ansicht ---------- */
 var clipMarkers={};
-function drawRouteView(r){
+function drawRouteView(r,keep){
   var p=r.points||[],pts=p.slice();
-  if(p.length>1){var lp=drawLinePair(segsOf(p,r.breaks),selGroup);animateLine(lp[1])}
+  if(p.length>1){var lp=drawLinePair(segsOf(p,r.breaks),selGroup);if(!keep)animateLine(lp[1])}
   var stops=r.stops||[];
   stops.forEach(function(s,i){
     var m=L.marker([s.lat,s.lng],{icon:divI('rstop',String(i+1),24),keyboard:false,zIndexOffset:200}).addTo(selGroup);
@@ -2882,7 +2969,7 @@ function drawRouteView(r){
     m.on('keypress',function(e){if(e.originalEvent.key==='Enter')openPlayer([c],0,r)});
     clipMarkers[sg]=m;pts.push(pos);
   });
-  if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[60,60],maxZoom:16,animate:false});
+  if(pts.length&&!keep)map.fitBounds(L.latLngBounds(pts),{padding:[60,60],maxZoom:16,animate:false});
 }
 // Clip in der Liste überfahren: Marker auf der Karte hervorheben
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('.clip[data-slug]');if(!a||state.editing)return;var m=clipMarkers[a.dataset.slug];if(m){m.openTooltip();var el=m.getElement();if(el)el.firstChild.classList.add('hot')}});
@@ -2899,6 +2986,7 @@ var MODES={
   stop:['📍','Station',T('Klick auf die Route setzt eine nummerierte Station, z. B. „Altstadt“. Den Namen trägst du unten bei den Stationen ein.','Click the route to add a numbered stop, e.g. “Old town”. Enter its name below under stops.')]
 };
 function openEditor(id){
+  if(!CLIPS_FULL){whenClips(function(){openEditor(id)});return}
   closeVod();
   var r=byId(id);if(!r||!canEdit(state.user))return;
   hideTip(true);selGroup.clearLayers();clipMarkers={};
@@ -2908,7 +2996,7 @@ function openEditor(id){
   state.editing=true;document.body.classList.add('editing');
   showAllLines();
   Object.keys(lines).forEach(function(k){lines[k].setStyle({opacity:.12})});
-  Object.keys(groups).forEach(function(k){groups[k].marker.setOpacity(.25)});
+  fadeGroups(function(){return .25});
   edLayer=L.layerGroup().addTo(map);
   map.doubleClickZoom.disable();
   bindEditorEvents();
@@ -3648,6 +3736,7 @@ function vodGo(r,t){
   openVod(r,t);
 }
 function openVod(r,t){
+  if(!CLIPS_FULL){whenClips(function(){openVod(byId(r.id)||r,t)});return}
   closeVod();
   var v=r.vod,sec=v.sec||1,box=$('#vodbox');
   var list=(r.clips||[]).map(function(c){return {c:c,o:vodOff(c,r)}}).filter(function(x){return x.o!=null}).sort(function(a,b){return a.o-b.o});
@@ -3917,6 +4006,7 @@ function wrapSlides(d){
   return S;
 }
 function openWrap(y){
+  if(!CLIPS_FULL){whenClips(function(){openWrap(y)});return}
   if(!canEdit(state.user)||!state.routes.length)return;
   closeVod();if(!$('#player').hidden)closePlayer();
   WR.y=y;WR.s=wrapSlides(wrapCalc(y));WR.i=0;
@@ -4681,6 +4771,9 @@ document.addEventListener('click',function(e){
 function setQuery(v){state.query=v;state.clipAll=false;$('#q').value=v;$('#qclear').hidden=!v;renderList()}
 $('#q').addEventListener('input',function(e){setQuery(e.target.value)});
 $('#q').addEventListener('keydown',function(e){if(e.key==='Escape'&&e.target.value){setQuery('');e.preventDefault()}});
+$('#fbtn').addEventListener('click',function(){var o=$('.tools').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+// Zahl am Filter-Knopf (Handy): wie viele Einstellungen gerade von „Alle / Neueste zuerst“ abweichen
+function filterCount(){var n=(state.filter&&state.filter!=='all'?1:0)+(state.cat?1:0)+(state.sort&&state.sort!=='new'?1:0),b=$('#fbtn-n');b.textContent=n;b.hidden=!n}
 $('#flt').addEventListener('change',function(e){state.filter=e.target.value;renderList()});
 $('#cat').addEventListener('change',function(e){state.cat=e.target.value;renderList();$('#panel').scrollTop=0});
 $('#srt').addEventListener('change',function(e){state.sort=e.target.value;state.hitSort=null;renderList();$('#panel').scrollTop=0});
@@ -4723,14 +4816,40 @@ function expandStreams(d){
   })});
   return d;
 }
+// Clips nachgeladen? whenClips(fn) wartet, bis alle da sind (Zufallsclip, Editor, VoD, Rückblick)
+var CLIPS_FULL=true,CLIP_CB=[];
+function whenClips(fn){if(CLIPS_FULL)fn();else CLIP_CB.push(fn)}
+function clipsDone(){CLIPS_FULL=true;var l=CLIP_CB;CLIP_CB=[];l.forEach(function(f){f()})}
+function clipN(r){return r.nc!=null?r.nc:(r.clips||[]).length}
+function fillClips(d){
+  if(CLIPS_FULL)return;
+  if(!Array.isArray(d)||!d.length){toast(T('Es konnten nicht alle Clips geladen werden. Bitte die Seite neu laden.','Not all clips could be loaded. Please reload the page.'));clipsDone();return}
+  var by={};d.forEach(function(r){by[r.id]=r});
+  SAMPLE=d;
+  if(d.length!==state.routes.length||state.routes.some(function(r){return !by[r.id]})){ // Startdaten waren älter: alles neu aufbauen
+    buildRoutes();drawLines();
+  }else state.routes.forEach(function(r){r.clips=by[r.id].clips||[];delete r.nc;delete r.nv});
+  renderStats();
+  if(state.query)renderList();
+  var sel=state.selectedId&&byId(state.selectedId);
+  if(sel&&!state.editing){
+    var y=$('#panel').scrollTop;renderDetail(sel);$('#panel').scrollTop=y;
+    if(Object.keys(sel.clipPos||{}).length){selGroup.clearLayers();stopMarkers=[];clipMarkers={};drawRouteView(sel,true)}
+  }
+  clipsDone();
+}
 function loadData(first){
   if(location.protocol==='file:'||!window.fetch)return Promise.resolve();
   var bust=first?'':'?t='+Date.now();
   var getJ=function(u){return fetch(u+bust,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
   var getS=function(){return getJ('data/streams.min.json').then(function(d){return Array.isArray(d)&&d.length?expandStreams(d):getJ('data/streams.json')})};
-  return Promise.all([getS(),getJ('data/routes.json'),getJ('data/meta.json'),getJ('data/categories.json'),fetchStatus()]).then(function(v){
+  // Erster Aufruf: nur die kleinen Startdaten (je Stream ein, zwei Clips); alle Clips kommen gleich danach im Hintergrund
+  var E=first&&window.EARLY,light=false;window.EARLY=null;
+  var getFirst=function(){return E[0].then(function(d){if(Array.isArray(d)&&d.length){light=true;CLIPS_FULL=false;return expandStreams(d)}return getS()})};
+  return Promise.all([E?getFirst():getS(),E?E[1].then(function(x){return x||getJ('data/routes.json')}):getJ('data/routes.json'),getJ('data/meta.json'),getJ('data/categories.json'),fetchStatus()]).then(function(v){
     if(SITE_PENDING===null){SITE_OFF=!!(v[4]&&v[4].offline);gateOffline();renderAuth()}
-    if(SITE_OFF&&!canEdit(state.user))return v[2];
+    if(light)getS().then(fillClips);else clipsDone();
+    if(SITE_OFF&&!canEdit(state.user)){addTiles();return v[2]}
     var d=v[0],m=v[2];if(v[3]&&typeof v[3]==='object')CATS=v[3];if(v[1]&&typeof v[1]==='object'){ROUTES=v[1];cleanPending()}
     if(m&&m.profileImage){m.profileImage=String(m.profileImage).replace(/-300x300\./,'-150x150.');var av=document.querySelector('.avatar img');if(!av){av=document.createElement('img');av.alt='';document.querySelector('.avatar').appendChild(av)}av.src=m.profileImage}
     if(m&&m.updated){var dd=new Date(m.updated);$('#upd').textContent=T('Automatisch aktualisiert: ','Updated automatically: ')+dd.toLocaleString(LOC,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+T(' Uhr','')}
@@ -4738,7 +4857,7 @@ function loadData(first){
     DATA_LOADED=true;document.body.classList.add('dl');
     if(state.editing)return m;
     var sel=state.selectedId;buildRoutes();drawLines();renderStats();renderList();
-    if(first){if(sel&&byId(sel))select(sel);else if(!sel)fitAll()}
+    if(first){if(sel&&byId(sel))select(sel);else if(!sel)fitAll();addTiles()}
     else if(sel&&byId(sel)){var y=$('#panel').scrollTop;renderDetail(byId(sel));$('#panel').scrollTop=y}
     return m;
   });
@@ -4836,8 +4955,10 @@ window.addEventListener('popstate',function(){var h=location.hash.slice(1);if(DO
     if(e.key==='ArrowUp'){setH(topH()-40);e.preventDefault()}else if(e.key==='ArrowDown'){setH(topH()+40);e.preventDefault()}
     else if(e.key==='Enter'||e.key===' '){toggle();e.preventDefault()}
   });
-  window.addEventListener('resize',function(){if(innerWidth>820){app.style.removeProperty('--maph');app.style.removeProperty('--doch');app.style.removeProperty('--docl');document.body.classList.remove('mapc')}});
+  window.addEventListener('resize',function(){if(!isStacked()){app.style.removeProperty('--maph');app.style.removeProperty('--doch');app.style.removeProperty('--docl');document.body.classList.remove('mapc')}});
 })();
+// Karte über der Liste: Handy und Tablet im Hochformat (gleiche Bedingung wie im CSS)
+function isStacked(){return matchMedia('(max-width:820px),(max-width:1100px) and (orientation:portrait)').matches}
 function applyStatic(){
   document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
   if(LANG!=='en')return;
@@ -4869,7 +4990,7 @@ document.addEventListener('click',function(e){
   handleRedirect();revalidate();
   // Aktuelle Daten laden (werden 2x täglich automatisch von Twitch aktualisiert). Ohne Server bleibt der eingebettete Stand.
   if(location.protocol!=='file:'&&window.fetch){
-    loadData(true);
+    loadData(true).catch(function(){}).then(addTiles);setTimeout(addTiles,8000);
     // LIVE-Status alle 2 Minuten: offline leitet Twitchs Vorschaubild auf ein 404-Platzhalterbild um
     var liveCheck=function(){
       fetch('https://static-cdn.jtvnw.net/previews-ttv/live_user_'+CHANNEL+'-320x180.jpg?t='+Date.now(),{cache:'no-store'}).then(function(r){
@@ -4892,7 +5013,7 @@ document.addEventListener('click',function(e){
       }).catch(function(){});
     };
     liveCheck();setInterval(liveCheck,120000);
-  }
+  }else addTiles();
 })();
 })();
 </script>

@@ -200,7 +200,7 @@ else if(h==='anleitung.html'||h==='datenschutz.html'||h==='changelog.html'){e.pr
 <section class="s" id="ueberblick">
   <p class="kicker">Die Seite auf einen Blick</p>
   <h2>Links die Liste, rechts die Karte</h2>
-  <p class="lead">Was du links auswählst, zeigt die Karte sofort – und umgekehrt. Am Handy liegt die Karte oben und die Liste darunter.</p>
+  <p class="lead">Was du links auswählst, zeigt die Karte sofort – und umgekehrt. Am Handy und auf dem Tablet im Hochformat liegt die Karte oben und die Liste darunter.</p>
   <figure class="figure">
     <div class="schema">
       <div class="s-h"><div class="s-ht"><i class="s-av"></i><span>Naschii’s Adventure Map</span></div><small class="mono" style="color:var(--muted);font-size:9px;margin-top:3px"><span data-n="streams">394</span> STREAMS · <span data-n="hours">2.650</span> STUNDEN · <span data-n="clips">3.362</span> CLIPS · <b style="color:#fff;background:#e91916;border-radius:6px;padding:0 4px">● LIVE</b> · AKTUALISIERT</small><b class="co" style="left:6px;top:6px">1</b><b class="co" style="right:6px;top:6px">2</b></div>
@@ -235,6 +235,7 @@ else if(h==='anleitung.html'||h==='datenschutz.html'||h==='changelog.html'){e.pr
     </figure>
     <ul>
       <li><span class="ui-grp">12</span> <b>Ortsblase:</b> Maus drüber zeigt die Streams an diesem Ort (bis zu 12, neueste zuerst), ein Klick auf einen Eintrag öffnet ihn. „Alle … in der Liste zeigen →“ filtert links alle Streams des Ortes. Bei nur einem Stream öffnet ein Klick auf die Blase ihn direkt.</li>
+      <li><b>Blase mit Außenring:</b> Hier liegen mehrere Orte so dicht beieinander, dass sie zusammengefasst sind. Ein Klick zoomt heran, bis die einzelnen Orte zu sehen sind.</li>
       <li><b>Rosa Linie:</b> der Weg, den Naschii gegangen ist – von Naschii oder ihren Mods gezeichnet oder anhand der Clip-Bilder geschätzt (dann mit „≈ Route geschätzt“). Klick auf die Linie öffnet den Stream.</li>
       <li><span class="ui-num">1</span> <b>Stationen</b> mit Namen, z. B. „Altstadt“ – Maus drüber zeigt den Namen.</li>
       <li><span class="ui-play">▶</span> <b>Clip-Marker</b> dort, wo der Clip entstand – bei geschätzten Routen nach der Uhrzeit des Clips auf der Strecke verteilt. Maus drüber zeigt Bild, Titel, Uhrzeit und Aufrufe, ein Klick spielt ihn ab.</li>
@@ -266,6 +267,7 @@ else if(h==='anleitung.html'||h==='datenschutz.html'||h==='changelog.html'){e.pr
       </table>
       <p style="margin-top:8px;font-size:13px;color:var(--muted)">Löschen: das <b style="color:#fff">×</b> im Suchfeld oder <kbd>Esc</kbd>.</p></div>
     <div class="card"><h3><span class="n">2</span>Filtern &amp; <span class="n">3</span>Sortieren</h3>
+      <p style="margin-bottom:8px">Am Handy stecken beide hinter dem Knopf <span class="ui-btn">Filter</span> neben der Suche. Die Zahl darauf zeigt, wie viele Einstellungen gerade aktiv sind.</p>
       <p><span class="ui-sel">Alle</span> → <b>Mit Ort</b> (Ort bekannt oder Route) · <b>Ohne Ort</b> · <b>Mit Route</b> (nur gezeichnete Routen) · <b>Ohne Route (Nur IRL)</b> (IRL-Streams, bei denen noch keine Route gezeichnet ist – praktisch als To-do-Liste für Mods)</p>
       <p style="margin:6px 0 10px"><span class="ui-sel">Alle Kategorien</span> → jede Twitch-Kategorie mit Anzahl, die häufigsten zuerst, z. B. <span id="catex">Just Chatting (81), Fortnite (55), IRL (46)</span></p>
       <table><tr><th>Sortierung</th><th>zeigt oben</th></tr>
@@ -392,7 +394,7 @@ else if(h==='anleitung.html'||h==='datenschutz.html'||h==='changelog.html'){e.pr
   <div class="grid2">
     <div class="card"><h3>🔴 LIVE</h3><p>Ist Naschii live, erscheint im Header <span class="ui-live">● LIVE</span> mit Kategorie, Titel und Laufzeit, und das Profilbild bekommt einen roten Ring. Ein Klick darauf öffnet den laufenden Stream und spielt ihn <b>direkt auf der Seite über der Karte</b> ab (<kbd>Strg</kbd>+Klick öffnet Twitch). In den Details des Streams macht das auch <span class="ui-btn"><span style="color:#ff4d4a">●</span> Livestream hier ansehen</span>. Wie beim VoD lässt sich die Karte ausblenden; bei Streams im Castle ist sie gleich aus. Zurückspulen geht live nicht – dafür später das VoD. Wird alle 2 Minuten geprüft.</p></div>
     <div class="card"><h3>🔗 Teilen</h3><p>Den Link in Discord, WhatsApp oder X posten – es erscheint automatisch ein Vorschaubild mit den aktuellen Zahlen.</p></div>
-    <div class="card"><h3>📱 Handy</h3><p>Oben die Karte, darunter die Liste. Alles per Antippen: Vorschauen öffnen sich beim ersten Tippen, Clips beim zweiten. Marker antippen zeigt die Vorschau, „Clip ansehen“ spielt ab.</p><p style="margin-top:8px"><b>Schieber</b> <span style="display:inline-block;width:34px;height:5px;border-radius:9px;background:var(--accent);vertical-align:middle"></span> zwischen Karte und Liste: nach oben ziehen = Liste größer, Karte wird verdeckt; nach unten = Karte wieder größer. Einmal antippen blendet die Karte ganz aus oder wieder ein.</p></div>
+    <div class="card"><h3>📱 Handy &amp; Tablet</h3><p>Oben die Karte, darunter die Liste (Tablet: im Hochformat). Alles per Antippen: Vorschauen öffnen sich beim ersten Tippen, Clips beim zweiten. Marker antippen zeigt die Vorschau, „Clip ansehen“ spielt ab.</p><p style="margin-top:8px"><b>Schieber</b> <span style="display:inline-block;width:34px;height:5px;border-radius:9px;background:var(--accent);vertical-align:middle"></span> zwischen Karte und Liste: nach oben ziehen = Liste größer, Karte wird verdeckt; nach unten = Karte wieder größer. Einmal antippen blendet die Karte ganz aus oder wieder ein.</p></div>
     <div class="card"><h3>🍂 Jahreszeiten</h3><p>Die Seite schmückt sich je nach Datum selbst – in Kopf-, Seiten- und Fußleiste und auf der Castle-Insel (ganz hineinzoomen):</p><ul>
       <li><b>Herbst</b> (22.9.–30.11.): fallende Blätter, Laub am Boden, Eichhörnchen verstecken Nüsse, Igel, Pilze</li>
       <li><b>Halloween</b> (24.–31.10.): Vollmond, Gewitterblitze, Nebel, Friedhof mit Grabsteinen und aufsteigenden Geistern, Spinnen am Faden, Spinnweben, leuchtende Augen im Dunkeln, Hexe auf dem Besen, brodelnder Kessel, schwarze Katze, Raben – und ein gruseliges Castle</li>

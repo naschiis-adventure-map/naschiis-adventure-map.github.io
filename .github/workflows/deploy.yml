@@ -38,6 +38,8 @@ jobs:
           fetch-depth: 0   # ganze Historie, damit die Kennzahlen im Changelog gezählt werden können
       - name: Kennzahlen für den Changelog zählen
         run: node scripts/stats.mjs
+      - name: Startdaten erzeugen (kleine Fassung für den schnellen Seitenaufbau)
+        run: node scripts/start.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

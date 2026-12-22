@@ -1,6 +1,6 @@
 name: Collage erneuern
 
-# Baut einmal pro Woche das Hintergrundbild (collage.jpg) aus den beliebtesten Clips neu.
+# Baut einmal pro Woche das Hintergrundbild (collage.webp) aus den beliebtesten Clips neu.
 # Montags 03:00 UTC = 05:00 Uhr deutscher Sommerzeit bzw. 04:00 Uhr Winterzeit.
 on:
   schedule:
@@ -32,14 +32,14 @@ jobs:
       - name: Speichern
         id: save
         run: |
-          if git diff --quiet -- collage.jpg && [ -z "$(git ls-files --others --exclude-standard collage.jpg)" ]; then echo "Collage unverändert."; exit 0; fi
+          if git diff --quiet -- collage.webp && [ -z "$(git ls-files --others --exclude-standard collage.webp)" ]; then echo "Collage unverändert."; exit 0; fi
           git config user.name "adventure-map-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp collage.jpg /tmp/collage.jpg
+          cp collage.webp /tmp/collage.webp
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp /tmp/collage.jpg collage.jpg
-            git add collage.jpg
+            cp /tmp/collage.webp collage.webp
+            git add collage.webp
             git diff --cached --quiet && exit 0
             git commit -qm "Collage erneuert"
             git push -q origin HEAD:main && { echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; }

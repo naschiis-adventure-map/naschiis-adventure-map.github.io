@@ -1,8 +1,8 @@
-// Erzeugt collage.jpg: ein fertiges Mosaik aus den Vorschaubildern der beliebtesten Clips.
+// Erzeugt collage.webp: ein fertiges Mosaik aus den Vorschaubildern der beliebtesten Clips.
 // Header, rechte Leiste und Fußleiste nutzen dieses eine Bild als Hintergrund –
 // statt bis zu 160 Einzelbilder bei jedem Besuch von Twitch zu laden.
 // Läuft einmal pro Woche (.github/workflows/collage.yml) oder von Hand. Benötigt "playwright" mit Chromium.
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const W = 1800, H = 960, TW = 140;            // Bildgröße, Kachelbreite (wie bisher auf der Seite)
@@ -41,6 +41,14 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 await page.setContent(html, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {});
 const ok = await page.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth).length);
-await page.screenshot({ path: new URL('../collage.jpg', import.meta.url).pathname, type: 'jpeg', quality: 52 });
+// Bildschirmfoto im Browser auf 1300 px verkleinern und als WebP speichern (halb so groß wie das frühere JPEG)
+const shot = await page.screenshot({ type: 'png' });
+const webp = await page.evaluate(async b64 => {
+  const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+  const c = document.createElement('canvas'); c.width = 1300; c.height = Math.round(1300 * img.naturalHeight / img.naturalWidth);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/webp', 0.6).split(',')[1];
+}, shot.toString('base64'));
+await writeFile(new URL('../collage.webp', import.meta.url), Buffer.from(webp, 'base64'));
 await browser.close();
-console.log(`collage.jpg erstellt: ${top.length} Clips, ${ok} Kacheln geladen`);
+console.log(`collage.webp erstellt: ${top.length} Clips, ${ok} Kacheln geladen`);
