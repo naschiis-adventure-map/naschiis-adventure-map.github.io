@@ -887,11 +887,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 /* ---------- Jahresrückblick ---------- */
-.wr-open{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 32px);margin:10px 16px 0;padding:9px 14px;border:1px solid #ffb86b80;border-radius:12px;background:linear-gradient(90deg,#7a2d52,#2c1238);color:#fff;font:600 14px var(--f-body);text-align:left;cursor:pointer}
-.wr-open[hidden]{display:none}
+.wr-opens{display:flex;gap:8px;margin:10px 16px 0}
+.wr-opens[hidden]{display:none}
+.wr-open{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border:1px solid #ffb86b80;border-radius:12px;background:linear-gradient(90deg,#7a2d52,#2c1238);color:#fff;font:600 14px var(--f-body);text-align:left;cursor:pointer}
+.wr-open:first-child{flex:1}
 .wr-open:hover{border-color:#ffb86b}
 .wr-open i{font-style:normal;color:#ffb86b;white-space:nowrap}
-@media (max-width:820px){.wr-open{width:calc(100% - 20px);margin:8px 10px 0;padding:8px 12px}}
+@media (max-width:820px){.wr-opens{margin:8px 10px 0}.wr-open{padding:8px 12px;white-space:nowrap}.wr-open em{display:none}}
+.wr-open em{font-style:normal}
 .wrap{position:fixed;inset:0;z-index:2500;display:flex;flex-direction:column;color:#fff;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 0%,var(--wg1) 0%,var(--wg2) 45%,#140a18 100%);
   --wa:var(--accent);--wd:#7d2a63;--wg1:#5a2a5e;--wg2:var(--plum)}
@@ -2186,7 +2189,7 @@ body:not(.dl) #hl{display:block;min-height:176px}
       <div class="tools"><div class="qwrap"><input type="text" id="q" placeholder="Suchen: Titel, Ort, Datum, Clip" aria-label="Streams durchsuchen" autocomplete="off"><button type="button" id="qclear" class="qclear" aria-label="Suche löschen" title="Suche löschen" hidden>×</button></div><button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox"><span>Filter</span><b id="fbtn-n" hidden></b></button><div class="fbox" id="fbox"><select id="flt" aria-label="Streams filtern"><option value="all">Alle</option><option value="loc">Mit Ort</option><option value="none">Ohne Ort</option><option value="route">Mit Route</option><option value="noroute">Ohne Route (Nur IRL)</option></select><select id="cat" aria-label="Nach Kategorie filtern"><option value="">Alle Kategorien</option></select><select id="srt" aria-label="Streams sortieren"><option value="new">Neueste zuerst</option><option value="old">Älteste zuerst</option><option value="time">Längste Streamzeit</option></select></div></div>
       <div id="hl"></div>
       <div class="tools2"><button type="button" class="chipbtn" id="calbtn" aria-pressed="false">📅 <span>Kalender</span></button><button type="button" class="chipbtn" id="rndbtn">🎲 <span>Zufälliger Clip</span></button><p class="count mono" id="count"></p></div>
-      <button type="button" class="wr-open" id="wr-open" hidden></button>
+      <div class="wr-opens" id="wr-opens" hidden></div>
       <div id="memo"></div>
       <div id="cliphits"></div>
       <h2 class="sr-only">Streams</h2><div class="list" id="list"></div>
@@ -3896,7 +3899,7 @@ $('#live').addEventListener('click',function(e){
 });
 /* ---------- Jahresrückblick: Folien im Vollbild, alles aus den Daten berechnet ----------
    Knöpfe in der Anmeldebox für Kanal, Mods und Bearbeiter; Jahre in WRAP_PUBLIC sehen alle (Knopf über der Liste). */
-var WRAP_PUBLIC={2026:1};
+var WRAP_PUBLIC={2025:1,2026:1};
 // Ab 2025 jedes Jahr; das laufende Jahr gibt es ab 1. Dezember als Vorschau (Stand heute), davor als „Coming soon“
 var WRAP_NOW=new Date().getFullYear(),WRAP_YEARS=[],WRAP_SOON=[];
 (function(){for(var y=2025;y<WRAP_NOW;y++)WRAP_YEARS.push(y);(new Date().getMonth()===11?WRAP_YEARS:WRAP_SOON).push(WRAP_NOW)})();
@@ -4067,9 +4070,9 @@ function openWrap(y){
   $('#wrap').hidden=false;document.body.style.overflow='hidden';wrapShow(0);
   setTimeout(function(){$('#wr-x').focus()},30);
 }
-// Knopf für Besucher: das neueste freigegebene Jahr
-(function(){var y=Object.keys(WRAP_PUBLIC).sort().pop(),b=$('#wr-open');if(!y||!b)return;
-  b.dataset.y=y;b.innerHTML='<span>🎁 '+T('Jahresrückblick ','Year in review ')+y+'</span><i>'+T('Ansehen ›','Watch ›')+'</i>';b.hidden=false})();
+// Knöpfe für Besucher: neuestes freigegebenes Jahr groß, ältere klein daneben
+(function(){var ys=Object.keys(WRAP_PUBLIC).sort().reverse(),b=$('#wr-opens');if(!ys.length||!b)return;
+  b.innerHTML=ys.map(function(y,i){return '<button type="button" class="wr-open" data-wrapy="'+y+'"'+(i?' aria-label="'+T('Jahresrückblick ','Year in review ')+y+'"':'')+'><span>'+(i?y:'🎁 '+T('Jahresrückblick ','Year in review ')+y)+'</span><i>'+(i?'›':'<em>'+T('Ansehen','Watch')+' </em>›')+'</i></button>'}).join('');b.hidden=false})();
 function closeWrap(){wrapMapOff();$('#wr-bg').innerHTML='';$('#wrap').hidden=true;$('#wr-stage').innerHTML='';document.body.style.overflow=''}
 // Hintergrund-Collage: Vorschaubilder der Clips des Jahres, gemischt, so oft wiederholt, dass der Bildschirm voll ist
 function wrapCollage(y){
@@ -4814,7 +4817,6 @@ document.addEventListener('click',function(e){
     case 'qclear':setQuery('');$('#q').focus();break;
     case 'calbtn':state.view=state.view==='cal'?'list':'cal';renderList();break;
     case 'rndbtn':randomClip();break;
-    case 'wr-open':openWrap(+t.dataset.y);break;
     case 'moreclips':
       var open=t.dataset.open!=='1';
       document.querySelectorAll('.clip.more').forEach(function(x){x.hidden=!open});
