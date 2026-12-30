@@ -947,7 +947,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wr-cat .n{font:400 22px var(--f-bubble);color:var(--wa);text-align:center}
 .wr-cat img,.wr-cat .ph{width:44px;height:60px;border-radius:5px;object-fit:cover;background:#ffffff14;display:block}
 .wr-cat .bar{position:relative;height:40px;border-radius:9px;background:#ffffff0d;overflow:hidden}
-.wr-cat .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--wd),var(--wa));border-radius:9px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.wr-cat .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--wd),color-mix(in srgb,var(--wa) 45%,var(--wd)));border-radius:9px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .wr-cat .bar span{position:relative;display:flex;justify-content:space-between;align-items:center;height:100%;padding:0 12px;font:600 14px var(--f-body)}
 .wr-cat .bar small{font:500 12px var(--f-mono);color:#fff;white-space:nowrap}
 .wr-cat .bar em{font-style:normal}
@@ -957,12 +957,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wr-rec small{display:block;font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#f1cfe6;margin:4px 0}
 .wr-rec b{display:block;font:400 26px/1.1 var(--f-bubble);color:var(--wa)}
 .wr-rec p{margin-top:6px;font:500 13px/1.35 var(--f-body);color:#f6dcee;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.wr-map{height:min(46vh,420px);max-width:860px;margin:18px auto 0;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--wa) 33%,transparent)}
+.wr-trip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin:18px auto 0;text-align:left}
+.wr-pl{display:flex;flex-direction:column;gap:6px}
+.wr-pl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline;text-align:left;background:#1c0f21b3;border:1px solid color-mix(in srgb,var(--wa) 27%,transparent);border-radius:10px;padding:6px 12px;color:#f6dcee;font:500 13px var(--f-body);cursor:pointer}
+.wr-pl button:hover,.wr-pl button[aria-pressed="true"]{border-color:var(--wa)}
+.wr-pl button[aria-pressed="true"]{background:color-mix(in srgb,var(--wa) 20%,#1c0f21)}
+.wr-pl b{color:#fff;font-weight:600;font-size:14.5px}
+.wr-pl span{font:600 11.5px var(--f-mono);color:var(--wa);white-space:nowrap}
+.wr-pl small{grid-column:1/-1;font:500 12px/1.35 var(--f-body);color:#f1cfe6cc}
+.wr-dot{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#2c1238;font:700 13px var(--f-body);border:2px solid #fff;box-shadow:0 2px 8px #000a}
+.wr-dot.multi{box-shadow:0 0 0 4px color-mix(in srgb,var(--wa) 40%,transparent),0 2px 8px #000a}
+.wr-all{border:1px solid color-mix(in srgb,var(--wa) 47%,transparent);background:#1c0f21e6;color:#fff;border-radius:999px;padding:4px 12px;font:600 12px var(--f-body);cursor:pointer}
+.wr-map{height:100%;min-height:380px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--wa) 33%,transparent)}
 .wr-clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px auto 0;max-width:960px;text-align:left}
 .wr-gap{opacity:.75;border-style:dashed}
 .wr-gap:hover{transform:none;border-color:color-mix(in srgb,var(--wa) 33%,transparent)}
 .wr-gap .th{display:grid;place-items:center;background:#ffffff0a;font-size:34px}
-.wr-clips.mo{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px}
+.wr-clips.mo{grid-template-columns:repeat(6,minmax(0,1fr));max-width:980px;gap:10px}
+.wr-clips.top{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+.wr-clips.top>:first-child{grid-area:1/1/3/3}
+.wr-clips.top>:first-child b{font-size:18px}
+.wr-clips.top>:first-child{display:flex;flex-direction:column}.wr-clips.top>:first-child .th{flex:1;min-height:0}
+.wr-clips.mo .wr-dt{display:none}
 .wr-clip{position:relative;display:block;border:1px solid color-mix(in srgb,var(--wa) 33%,transparent);border-radius:14px;overflow:hidden;background:#1c0f21cc;color:#fff;text-decoration:none;transition:transform .15s}
 .wr-clip:hover{transform:translateY(-3px);border-color:var(--wa)}
 .wr-clip .th{position:relative;aspect-ratio:16/9;background:#000}
@@ -973,11 +989,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wr-clip .tx{padding:8px 10px 10px}
 .wr-clip b{display:block;font:600 13px/1.3 var(--f-body);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .wr-clip small{display:block;margin-top:4px;font:500 11px var(--f-mono);color:#f1cfe6}
-.wr-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px auto 0;max-width:780px;text-align:left}
-.wr-q{position:relative;background:#fff;color:#2a1330;border-radius:22px;padding:14px 16px 12px;box-shadow:0 8px 24px #0008}
-.wr-q::after{content:"";position:absolute;left:26px;bottom:-12px;width:20px;height:20px;background:#fff;border-radius:50%}
-.wr-q p{font:500 14px/1.45 var(--f-body)}
-.wr-q small{display:block;margin-top:8px;font:600 11px var(--f-mono);color:var(--wd);letter-spacing:.06em}
+.wr-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px auto 0;max-width:940px;text-align:left}
+.wr-q{display:grid;grid-template-columns:170px minmax(0,1fr);border:1px solid color-mix(in srgb,var(--wa) 33%,transparent);border-radius:16px;overflow:hidden;background:#1c0f21cc;color:#fff;text-decoration:none;transition:transform .15s,border-color .15s}
+.wr-q[href]:hover{transform:translateY(-3px);border-color:var(--wa)}
+.wr-q .th{position:relative;background:#000}
+.wr-q .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wr-q .th u{position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1c0f21cc;color:#fff;font-size:13px;text-decoration:none}
+.wr-q .tx{padding:12px 14px 14px}
+.wr-q small{display:block;font:600 11px var(--f-mono);color:var(--wa);letter-spacing:.06em;margin-bottom:5px}
+.wr-q .d{display:block;font:500 13.5px/1.45 var(--f-body);color:#f6dcee}
 .wr-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 18px}
 .wr-nav button.ar{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--wa) 47%,transparent);background:#1c0f21cc;color:#fff;font-size:24px;line-height:1}
 .wr-nav button.ar:hover:not(:disabled){border-color:var(--wa)}
@@ -990,20 +1010,32 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ab-acts .wr-soon small{font-size:10.5px;color:var(--muted)}
 @media (max-width:820px){
   .wr-top .wr-hint,.wr-top .wr-pv{display:none}
-  .wr-recs,.wr-clips.mo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-x{margin-left:auto}
+  .wr-recs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-rec{padding:12px}.wr-rec b{font-size:18px}
   .wr-quotes{grid-template-columns:minmax(0,1fr)}
-  .wr-clips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-clips,.wr-clips.top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-clips.top>:first-child{grid-area:auto/1/auto/3}
+  .wr-clips.mo{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+  .wr-clips.mo .tx{padding:6px 7px 7px}.wr-clips.mo b{font-size:11.5px}.wr-clips.mo small{font-size:9.5px}
+  .wr-trip{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  .wr-map{height:230px;min-height:0;width:100%}
+  .wr-pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-pl button{padding:6px 9px;grid-template-columns:minmax(0,1fr)}.wr-pl b{font-size:13px}.wr-pl small{font-size:11px}
+  .wr-pl button:first-child{grid-column:1/-1}
+  .wr-q{grid-template-columns:104px minmax(0,1fr)}.wr-q .d{font-size:12.5px}.wr-q .tx{padding:9px 11px 10px}
+  .wr-facts{gap:7px}.wr-facts div{padding:5px 9px;font-size:12.5px}
   .wr-stage{place-items:start center;padding-top:16px}
   .wr-cal{gap:2px}
   .wr-cat .bar span{font-size:12px;padding:0 9px}
   .wr-cat .bar small{font-size:10.5px}
   .wr-cn{display:none}
-  .wr-big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr-big{grid-template-columns:repeat(2,minmax(0,1fr))}.wr-big>:last-child:nth-child(odd){grid-column:1/-1}
   .wr-nav{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 }
-.wr-d{display:inline-block;margin-top:7px;font:700 11.5px var(--f-mono);padding:2px 8px;border-radius:999px;background:#ffffff14;color:#f6dcee;white-space:nowrap}
-.wr-d.up{background:#5fd39a26;color:#8ff0bd}.wr-d.dn{background:#ff7b7b22;color:#ffb0b0}
-.wr-cmp{margin-top:12px;font:500 12.5px var(--f-mono);color:#f1cfe6bb}
+.wr-leg{margin:8px 0 4px;font:500 11.5px var(--f-mono);color:#f1cfe6cc}
+.wr-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 2px;vertical-align:-1px}
+.wr-leg .l1{background:color-mix(in srgb,var(--wa) 33%,transparent)}.wr-leg .l2{background:color-mix(in srgb,var(--wa) 63%,transparent)}.wr-leg .l3{background:var(--wa)}.wr-leg .l4{background:#fff}
 .wr-prev{display:inline-block;margin:0 0 12px;font:600 12px var(--f-mono);letter-spacing:.08em;padding:4px 12px;border-radius:999px;border:1px dashed var(--wa);color:var(--wa)}
 .wr-goty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;max-width:820px;margin:20px auto 0;text-align:left}
 .wr-goty .box{width:150px;aspect-ratio:3/4;border-radius:12px;object-fit:cover;display:block;background:#ffffff14;border:3px solid var(--wa);box-shadow:0 0 0 8px color-mix(in srgb,var(--wa) 15%,transparent),0 14px 40px #000a;transform:rotate(-3deg)}
@@ -1018,7 +1050,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wr-podium{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 0}
 .wr-podium div{background:#1c0f21b3;border:1px solid color-mix(in srgb,var(--wa) 33%,transparent);border-radius:999px;padding:7px 16px;font:500 14px var(--f-body);color:#f6dcee}
 .wr-podium b{color:#fff}
-@media (max-width:820px){.wr-goty{grid-template-columns:minmax(0,1fr);text-align:center;gap:14px}.wr-goty .box{width:110px;margin:0 auto}.wr-goty .wr-facts{justify-content:center}.wr-goty .wr-clips{grid-template-columns:minmax(0,1fr)}.wr-new{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.wr-goty{grid-template-columns:minmax(0,1fr);text-align:center;gap:14px}.wr-goty .box{width:110px;margin:0 auto}.wr-goty .wr-facts{justify-content:center}.wr-goty .wr-clips{grid-template-columns:minmax(0,1fr);gap:8px}.wr-goty .wr-clip{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;text-align:left}.wr-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.wr-ng{padding:7px}.wr-ng img,.wr-ng .ph{width:46px;margin-bottom:5px}.wr-ng b{font-size:12.5px;-webkit-line-clamp:1}.wr-ng small{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.ws{animation:none}.wr-cat .bar i{transition:none}}
 /* ---------- Jahreszeiten: Deko je nach Datum (Herbst, Halloween, Winter/Advent, Frühling, Sommer) ---------- */
 body.s-autumn{--cloud:#f4c39e;--cloud-2:#d98b5f}
@@ -3861,7 +3893,11 @@ $('#live').addEventListener('click',function(e){
 // Ab 2025 jedes Jahr; das laufende Jahr gibt es ab 1. Dezember als Vorschau (Stand heute), davor als „Coming soon“
 var WRAP_NOW=new Date().getFullYear(),WRAP_YEARS=[],WRAP_SOON=[];
 (function(){for(var y=2025;y<WRAP_NOW;y++)WRAP_YEARS.push(y);(new Date().getMonth()===11?WRAP_YEARS:WRAP_SOON).push(WRAP_NOW)})();
-function wrapPreview(y){return y===WRAP_NOW}
+// Fester Stichtag je Jahr (MM-TT): Der Rückblick zählt bis einschließlich dieses Tages und ist danach keine Vorschau mehr
+var WRAP_END={2026:'12-29'};
+function wrapPreview(y){return y===WRAP_NOW&&!(WRAP_END[y]&&new Date()>new Date(y+'-'+WRAP_END[y]+'T23:59:59'))}
+// „Köln, Gamescom (Koelnmesse)“ → Stadt „Köln“, Anlass „Gamescom“
+function wrPlace(n){var p=String(n).split(', ');return {city:p[0],sub:p.slice(1).join(', ').replace(/\s*\(.*\)$/,'')}}
 var WR={y:0,i:0,s:[],map:null};
 // Schieber: Höhe des Videos von Hand einstellen (gilt bis zum Neuladen), Doppelklick setzt zurück
 var vodFH=null;
@@ -3889,8 +3925,8 @@ function vodSetH(h){
     if(e.key==='ArrowUp'){e.preventDefault();vodSetH(h-30);vodLayout()}else if(e.key==='ArrowDown'){e.preventDefault();vodSetH(h+30);vodLayout()}else if(e.key==='Home'){e.preventDefault();vodSetH(null);vodLayout()}
   });
 })();
-function wrapCalc(y,upTo){
-  var ys=String(y),rs=state.routes.filter(function(r){return String(r.date).slice(0,4)===ys&&(!upTo||String(r.date).slice(5)<=upTo)});
+function wrapCalc(y){
+  var ys=String(y),upTo=WRAP_END[y],rs=state.routes.filter(function(r){return String(r.date).slice(0,4)===ys&&(!upTo||String(r.date).slice(5)<=upTo)});
   var d={y:y,rs:rs,n:rs.length,min:0,clips:[],views:0,days:{},cats:{},clippers:{}};
   rs.forEach(function(r){
     d.min+=r.durationMin||0;d.days[r.date]=(d.days[r.date]||0)+(r.durationMin||0);
@@ -3921,9 +3957,16 @@ function wrapCalc(y,upTo){
   var wb=wd.indexOf(Math.max.apply(null,wd));d.wday={i:wb,n:wd[wb]};
   d.first=rs.slice().sort(function(a,b){return (a.date+a.start).localeCompare(b.date+b.start)})[0];
   // Orte
-  d.home=rs.filter(function(r){return r.location&&r.location.home}).length;
-  var pl={};rs.forEach(function(r){if(r.location&&!r.location.home&&r.location.lat!=null){var k=r.location.name;(pl[k]=pl[k]||{l:r.location,rs:[]}).rs.push(r)}});
-  d.places=Object.keys(pl).map(function(k){return pl[k]}).sort(function(a,b){return a.rs[0].date.localeCompare(b.rs[0].date)});
+  var atHome=function(r){return !!(r.location&&(r.location.home||isHome(r.location.name)))};
+  d.home=rs.filter(atHome).length;
+  // je Stadt ein Eintrag, Anlässe (Messe, Weihnachtsmarkt …) darunter
+  var pl={};rs.forEach(function(r){if(!r.location||atHome(r)||r.location.lat==null)return;
+    var w=wrPlace(r.location.name),e=pl[w.city]=pl[w.city]||{name:w.city,lat:r.location.lat,lng:r.location.lng,rs:[],subs:[]};
+    e.rs.push(r);if(!w.sub){e.lat=r.location.lat;e.lng=r.location.lng}else if(e.subs.indexOf(w.sub)<0)e.subs.push(w.sub)});
+  d.places=Object.keys(pl).map(function(k){return pl[k]}).sort(function(a,b){return b.rs.length-a.rs.length||a.rs[0].date.localeCompare(b.rs[0].date)});
+  d.places.forEach(function(p){p.subs.reverse()}); // älteste Anlässe zuerst
+  d.away=d.places.reduce(function(n,p){return n+p.rs.length},0);
+  var rt=rs.filter(hasRoute);d.routes=rt.length;d.km=rt.reduce(function(n,r){return n+dist(r.points,r.breaks)},0);
   d.topClips=d.clips.slice().sort(function(a,b){return (b.c.views||0)-(a.c.views||0)}).slice(0,5);
   // Spiel des Jahres, neu entdeckte Spiele, fleißigste Clipper
   d.game=d.catList.filter(function(c){return isGame(c.k)})[0]||null;
@@ -3944,32 +3987,25 @@ function wrN(n,f){return '<b data-count="'+n+'"'+(f?' data-f="'+f+'"':'')+'>0</b
 function wrMonth(m,long){return new Date(2000,m,15).toLocaleDateString(LOC,{month:long?'long':'short'})}
 function wrDay(t){return new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'long'})}
 function wrClip(x,i){var u=safeUrl(x.c.url),th=x.c.thumb&&tSz(safeUrl(x.c.thumb),400,226);if(!u)return '';
-  return '<a class="wr-clip" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" data-wclip="'+esc(slugOf(u))+'" data-wr="'+esc(x.r.id)+'"><div class="th">'+(th?'<img src="'+esc(th)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(i!=null?'<i>#'+(i+1)+'</i>':'')+'<u>▶</u></div><div class="tx"><b>'+esc(x.c.title||'Clip')+'</b><small>'+(x.c.views||0).toLocaleString(LOC)+' '+T('Aufrufe','views')+' · '+esc(fmtDateShort(x.r.date))+'</small></div></a>'}
-function wrDelta(now,old){
-  if(!old)return now?'<i class="wr-d up">'+T('neu','new')+'</i>':'';
-  var p=Math.round((now-old)/old*100);
-  if(p>=200)return '<i class="wr-d up">▲ '+(now/old).toLocaleString(LOC,{maximumFractionDigits:now/old<10?1:0})+'×</i>';
-  return '<i class="wr-d '+(p>0?'up':p<0?'dn':'')+'">'+(p>0?'▲ +':p<0?'▼ ':'± ')+p.toLocaleString(LOC)+' %</i>'}
+  return '<a class="wr-clip" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" data-wclip="'+esc(slugOf(u))+'" data-wr="'+esc(x.r.id)+'"><div class="th">'+(th?'<img src="'+esc(th)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(i!=null?'<i>#'+(i+1)+'</i>':'')+'<u>▶</u></div><div class="tx"><b>'+esc(x.c.title||'Clip')+'</b><small>'+(x.c.views||0).toLocaleString(LOC)+' '+T('Aufrufe','views')+'<span class="wr-dt"> · '+esc(wrDay(+new Date(x.r.date+'T12:00:00')))+'</span></small></div></a>'}
 function wrapSlides(d){
-  var S=[],y=d.y,av=($('.hero .avatar img')||{}).src,pv=wrapPreview(y),today=new Date(),
-    cut=pv?String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'):null,
-    P=state.routes.some(function(r){return String(r.date).slice(0,4)===String(y-1)})?wrapCalc(y-1,cut):null;
-  var dl=function(k){return P?wrDelta(k(d),k(P)):''};
-  S.push('<div class="ws"><span class="av-w">'+(av?'<img class="av" src="'+esc(av)+'" alt="">':'')+'</span>'+(pv?'<span class="wr-prev">'+T('Vorschau · Stand ','Preview · as of ')+esc(today.toLocaleDateString(LOC,{day:'numeric',month:'long'}))+T(' – das Jahr läuft noch',' – the year isn’t over yet')+'</span>':'')+'<p class="kick">'+T('Jahresrückblick','Year in review')+'</p><h2>'+T('Naschiis Jahr ','Naschii’s ')+y+(LANG==='en'?' <small>a year on stream</small>':'<small>ein Jahr auf Twitch</small>')+'</h2><p class="lead">'+T('Streams, Stunden, Clips, Rekorde und die schönsten Momente – alles, was '+y+' auf dem Kanal passiert ist.','Streams, hours, clips, records and the best moments – everything that happened on the channel in '+y+'.')+'</p><button type="button" class="wr-go" data-wgo="1">'+T('Los geht’s ›','Let’s go ›')+'</button></div>');
+  var S=[],y=d.y,av=($('.hero .avatar img')||{}).src,pv=wrapPreview(y),
+    end=WRAP_END[y]?new Date(y+'-'+WRAP_END[y]+'T12:00:00'):null,
+    span=end&&!pv?T('1. Januar bis ','January 1 to ')+end.toLocaleDateString(LOC,{day:'numeric',month:'long'})+' '+y:'';
+  S.push('<div class="ws"><span class="av-w">'+(av?'<img class="av" src="'+esc(av)+'" alt="">':'')+'</span>'+(pv?'<span class="wr-prev">'+T('Vorschau · Stand ','Preview · as of ')+esc(new Date().toLocaleDateString(LOC,{day:'numeric',month:'long'}))+T(' – das Jahr läuft noch',' – the year isn’t over yet')+'</span>':span?'<span class="wr-prev">'+esc(span)+'</span>':'')+'<p class="kick">'+T('Jahresrückblick','Year in review')+'</p><h2>'+T('Naschiis Jahr ','Naschii’s ')+y+(LANG==='en'?' <small>a year on stream</small>':'<small>ein Jahr auf Twitch</small>')+'</h2><p class="lead">'+T('Streams, Stunden, Clips, Rekorde und die schönsten Momente – alles, was '+y+' auf dem Kanal passiert ist.','Streams, hours, clips, records and the best moments – everything that happened on the channel in '+y+'.')+'</p><button type="button" class="wr-go" data-wgo="1">'+T('Los geht’s ›','Let’s go ›')+'</button></div>');
   S.push('<div class="ws"><p class="kick">'+T('Die großen Zahlen','The big numbers')+'</p><h2>'+y+T(' in Zahlen',' in numbers')+'</h2><div class="wr-big">'+
-    '<div>'+wrN(d.n)+'<small>Streams</small>'+dl(function(x){return x.n})+'</div><div>'+wrN(Math.round(d.min/60))+'<small>'+T('Stunden live','hours live')+'</small>'+dl(function(x){return Math.round(x.min/60)})+'</div><div>'+wrN(d.nDays)+'<small>'+T('Streamtage','stream days')+'</small>'+dl(function(x){return x.nDays})+'</div><div>'+wrN(d.clips.length)+'<small>Clips</small>'+dl(function(x){return x.clips.length})+'</div><div>'+wrN(d.views)+'<small>'+T('Clip-Aufrufe','clip views')+'</small>'+dl(function(x){return x.views})+'</div></div>'+
-    (P?'<p class="wr-cmp">'+T('Vergleich mit ','Compared with ')+(y-1)+(cut?T(' bis zum gleichen Tag',' up to the same day'):'')+' · '+P.n+' Streams · '+Math.round(P.min/60)+T(' Std. · ',' h · ')+P.clips.length+' Clips</p>':'')+
+    '<div>'+wrN(d.n)+'<small>Streams</small>'+'</div><div>'+wrN(Math.round(d.min/60))+'<small>'+T('Stunden live','hours live')+'</small>'+'</div><div>'+wrN(d.nDays)+'<small>'+T('Streamtage','stream days')+'</small>'+'</div><div>'+wrN(d.clips.length)+'<small>Clips</small>'+'</div><div>'+wrN(d.views)+'<small>'+T('Clip-Aufrufe','clip views')+'</small>'+'</div></div>'+
     '<p class="lead" style="margin-top:18px">'+T('Das sind umgerechnet ','That’s ')+'<b>'+(d.min/1440).toLocaleString(LOC,{maximumFractionDigits:1})+T(' Tage am Stück',' days non-stop')+'</b>'+T(' – im Schnitt ',' – on average ')+'<b>'+fmtDur(Math.round(d.min/Math.max(1,d.n)))+'</b>'+T(' pro Stream.',' per stream.')+'</p></div>');
-  var cal='';for(var m=0;m<12;m++){cal+='<em>'+esc(wrMonth(m))+'</em>';for(var dd=1;dd<=31;dd++){var dt=new Date(Date.UTC(y,m,dd)),ok=dt.getUTCMonth()===m,k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0'),v=d.days[k]||0;
+  var cal='';for(var m=0;m<12;m++){cal+='<em>'+esc(wrMonth(m))+'</em>';for(var dd=1;dd<=31;dd++){var dt=new Date(Date.UTC(y,m,dd)),ok=dt.getUTCMonth()===m&&!(WRAP_END[y]&&String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0')>WRAP_END[y]),k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0'),v=d.days[k]||0;
     cal+='<span class="'+(!ok?'x':v>=540?'l4':v>=360?'l3':v>=180?'l2':v>0?'l1':'')+'"'+(v?' title="'+esc(fmtDateShort(k)+' · '+fmtDur(v))+'"':'')+'></span>'}}
-  S.push('<div class="ws"><p class="kick">'+T('Das Jahr im Kalender','The year in a calendar')+'</p><h2>'+d.nDays+T(' Tage live',' days live')+'</h2><div class="wr-cal">'+cal+'</div>'+
+  S.push('<div class="ws"><p class="kick">'+T('Das Jahr im Kalender','The year in a calendar')+'</p><h2>'+d.nDays+T(' Tage live',' days live')+'</h2><div class="wr-cal">'+cal+'</div><p class="wr-leg">'+T('unter 3 Std.','under 3 h')+' <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> '+T('ab 9 Std.','9 h or more')+'</p>'+
     '<div class="wr-facts"><div>📈 '+T('Fleißigster Monat: ','Busiest month: ')+'<b>'+esc(wrMonth(d.bestMonth.m,true))+'</b> · '+d.bestMonth.n+' Streams · '+Math.round(d.bestMonth.min/60)+T(' Std.',' h')+'</div>'+
     '<div>🔥 '+T('Längste Serie: ','Longest streak: ')+'<b>'+d.streak+T(' Tage am Stück',' days in a row')+'</b></div>'+
     (d.gap>=7?'<div>🏖️ '+T('Längste Pause: ','Longest break: ')+'<b>'+d.gap+T(' Tage',' days')+'</b> ('+esc(wrDay(d.gapFrom+864e5))+' – '+esc(wrDay(d.gapTo-864e5))+')</div>':'')+'</div></div>');
   var mx=d.catList.length?d.catList[0].min:1;
   S.push('<div class="ws"><p class="kick">'+T('Was lief?','What was on?')+'</p><h2>'+T('Die Top-Kategorien','Top categories')+'<small>'+d.catList.length+T(' verschiedene Kategorien',' different categories')+'</small></h2><div class="wr-cats">'+
     d.catList.slice(0,5).map(function(c,i){var b=catBox(c.k);if(b)b=b.replace(/-52x72(\.\w+)$/,'-104x144$1');
-      return '<div class="wr-cat"><span class="n">'+(i+1)+'</span>'+(b?'<img src="'+esc(b)+'" alt="" onerror="this.className=\'ph\';this.removeAttribute(\'src\')">':'<span class="ph"></span>')+'<div class="bar"><i data-w="'+Math.max(6,c.min/mx*100).toFixed(1)+'"></i><span>'+esc(c.k)+'<small>'+Math.round(c.min/60)+T(' Std.',' h')+'<em class="wr-cn"> · '+c.n+' Streams</em></small></span></div></div>'}).join('')+'</div></div>');
+      return '<div class="wr-cat"><span class="n">'+(i+1)+'</span>'+(b?'<img src="'+esc(b)+'" alt="" onerror="this.className=\'ph\';this.removeAttribute(\'src\')">':'<span class="ph"></span>')+'<div class="bar"><i data-w="'+Math.max(6,c.min/mx*100).toFixed(1)+'"></i><span>'+esc(c.k)+'<small>'+Math.round(c.min/60)+T(' Std.',' h')+'<em class="wr-cn"> · '+c.n+' Streams</em></small></span></div></div>'}).join('')+'</div><p class="wr-leg">'+T('Gezählt wird die Hauptkategorie jedes Streams.','Counted by each stream’s main category.')+'</p></div>');
   if(d.game){var g=d.game,gb=catBox(g.k);if(gb)gb=gb.replace(/-52x72(\.\w+)$/,'-285x380$1');
     S.push('<div class="ws"><p class="kick">'+T('Spiel des Jahres','Game of the year')+'</p><h2>'+T('Am meisten gezockt','Most played')+'</h2><div class="wr-goty">'+
       (gb?'<img class="box" src="'+esc(gb)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span class="box"></span>')+
@@ -3977,7 +4013,7 @@ function wrapSlides(d){
       (d.gameMin?'<div>🎮 <b>'+Math.round(g.min/d.gameMin*100)+' %</b>'+T(' der Spielzeit',' of game time')+'</div>':'')+
       '<div>🚀 '+T('Erstes Mal: ','First time: ')+'<b>'+esc(fmtDateShort(g.first))+'</b></div></div>'+
       (g.clips.length?'<div class="wr-clips">'+g.clips.map(function(x){return wrClip(x)}).join('')+'</div>':'')+'</div></div></div>')}
-  if(d.newGames.length)S.push('<div class="ws"><p class="kick">'+T('Neu entdeckt','Newly discovered')+'</p><h2>'+T('Zum ersten Mal gespielt','Played for the first time')+'<small>'+d.newN+T(' Spiele, die es '+(y-1)+' noch nicht gab',' games that weren’t on in '+(y-1))+'</small></h2><div class="wr-new">'+
+  if(d.newGames.length)S.push('<div class="ws"><p class="kick">'+T('Neu entdeckt','Newly discovered')+'</p><h2>'+T('Neu im Programm','New on the channel')+'<small>'+d.newN+(d.newN===1?T(' neues Spiel',' new game'):T(' neue Spiele',' new games'))+(d.newN>d.newGames.length?T(' – die '+d.newGames.length+' meistgespielten',' – the '+d.newGames.length+' most played'):'')+'</small></h2><div class="wr-new">'+
     d.newGames.map(function(c){var b=catBox(c.k);if(b)b=b.replace(/-52x72(\.\w+)$/,'-104x144$1');
       return '<div class="wr-ng">'+(b?'<img src="'+esc(b)+'" alt="" onerror="this.className=\'ph\';this.removeAttribute(\'src\')">':'<span class="ph"></span>')+'<b>'+esc(c.k)+'</b><small>'+Math.round(c.min/60)+T(' Std. · ab ',' h · from ')+esc(wrDay(+new Date(c.first+'T12:00:00')))+'</small></div>'}).join('')+'</div></div>');
   var rec=function(e,l,big,r,extra){return r?'<div class="wr-rec"><div class="e">'+e+'</div><small>'+l+'</small><b>'+esc(big)+'</b><p>'+esc(fmtDateShort(r.date))+' · '+esc(r.title||'')+'</p>'+(extra||'')+'</div>':''};
@@ -3986,11 +4022,14 @@ function wrapSlides(d){
     rec('🎬',T('Meiste Clips','Most clips'),(d.mostClips.clips||[]).length+' Clips',d.mostClips)+
     rec('🌅',T('Frühester Start','Earliest start'),d.earliest.start+T(' Uhr',''),d.earliest)+
     rec('🌙',T('Spätester Start','Latest start'),d.latest.start+T(' Uhr',''),d.latest)+
-    rec('🚀',T('Erster Stream des Jahres','First stream of the year'),fmtDateShort(d.first.date),d.first)+
+    rec('🚀',T('Erster Stream des Jahres','First stream of the year'),wrDay(+new Date(d.first.date+'T12:00:00')),d.first)+
     '<div class="wr-rec"><div class="e">📅</div><small>'+T('Lieblings-Streamtag','Favourite stream day')+'</small><b>'+esc(new Date(2024,0,7+d.wday.i).toLocaleDateString(LOC,{weekday:'long'}))+'</b><p>'+d.wday.n+T(' Streams an diesem Wochentag',' streams on this weekday')+'</p></div></div></div>');
-  S.push('<div class="ws" data-wmap="1"><p class="kick">'+T('Unterwegs','On the road')+'</p><h2>'+(d.places.length?d.places.length+(d.places.length===1?T(' Ausflug',' trip'):T(' Orte',' places'))+T(' außerhalb vom Castle',' outside the castle'):T('Ein Jahr im Castle','A year in the castle'))+'</h2>'+
-    '<p class="lead">'+d.home+T(' von ',' of ')+d.n+T(' Streams liefen zu Hause in ',' streams came from home in ')+'<b>Naschii´s Castle</b>'+(d.places.length?T(' – und hier ging es raus: ',' – and this is where she went: ')+d.places.map(function(p){return '<b>'+esc(p.l.name)+'</b> ('+p.rs.map(function(r){return esc(fmtDateShort(r.date))}).join(', ')+')'}).join(', '):'')+'.</p><div class="wr-map" id="wr-map"></div></div>');
-  S.push('<div class="ws"><p class="kick">'+T('Die meistgesehenen Clips','Most viewed clips')+'</p><h2>'+T('Top-Clips ','Top clips ')+y+'</h2><div class="wr-clips">'+d.topClips.map(wrClip).join('')+'</div></div>');
+  if(d.places.length)S.push('<div class="ws" data-wmap="1"><p class="kick">'+T('Unterwegs','On the road')+'</p><h2>'+d.places.length+(d.places.length===1?T(' Ausflugsziel',' destination'):T(' Ausflugsziele',' destinations'))+'</h2>'+
+    '<div class="wr-facts"><div>🗺️ <b>'+d.away+(d.away===1?' Stream':' Streams')+'</b>'+T(' auf der Karte',' on the map')+'</div><div>🏰 <b>'+d.home+' Streams</b>'+T(' aus dem Castle',' from the castle')+'</div>'+
+    (d.routes?'<div>👟 '+T('ca. ','approx. ')+'<b>'+Math.round(d.km).toLocaleString(LOC)+' km</b>'+T(' auf ',' on ')+d.routes+(d.routes===1?T(' Route',' route'):T(' Routen',' routes'))+'</div>':'')+'</div>'+
+    '<div class="wr-trip"><div class="wr-map" id="wr-map"></div><div class="wr-pl">'+d.places.map(function(p,i){
+      return '<button type="button" data-wpl="'+i+'" aria-pressed="false"><b>'+esc(p.name)+'</b><span>'+p.rs.length+(p.rs.length===1?' Stream':' Streams')+'</span>'+(p.subs.length?'<small>'+esc(p.subs.join(' · '))+'</small>':'')+'</button>'}).join('')+'</div></div></div>');
+  S.push('<div class="ws"><p class="kick">'+T('Die meistgesehenen Clips','Most viewed clips')+'</p><h2>'+T('Top-Clips ','Top clips ')+y+'</h2><div class="wr-clips top">'+d.topClips.map(wrClip).join('')+'</div></div>');
   // alle Monate zeigen: Clip des Monats, sonst eine Kachel für Pause oder „keine Clips“
   var mc=d.months.filter(function(m){return m.top});
   if(mc.length)S.push('<div class="ws"><p class="kick">'+T('Ein Moment pro Monat','One moment per month')+'</p><h2>'+T('Der Clip des Monats','Clip of the month')+'</h2><div class="wr-clips mo">'+d.months.map(function(m){
@@ -3998,7 +4037,9 @@ function wrapSlides(d){
     if(m.top)return wrClip(m.top).replace('<div class="tx">','<div class="tx">'+lab);
     return '<div class="wr-clip wr-gap"><div class="th"><span>'+(m.n?'🎮':'☀️')+'</span></div><div class="tx">'+lab+'<b>'+(m.n?T('Keine Clips','No clips'):T('Pause','Break'))+'</b><small>'+(m.n?m.n+' Streams · '+T('niemand hat geclippt','nobody clipped'):T('kein Stream in diesem Monat','no streams this month'))+'</small></div></div>';
   }).join('')+'</div></div>');
-  if(d.quotes.length)S.push('<div class="ws"><p class="kick">'+T('Was war da los?','What happened there?')+'</p><h2>'+T('Legendäre Streams','Legendary streams')+'</h2><div class="wr-quotes">'+d.quotes.map(function(r){return '<div class="wr-q"><p>'+esc(r.desc)+'</p><small>'+esc(fmtDateShort(r.date))+' · '+(r.clips||[]).length+' Clips</small></div>'}).join('')+'</div></div>');
+  if(d.quotes.length)S.push('<div class="ws"><p class="kick">'+T('Was war da los?','What happened there?')+'</p><h2>'+T('Legendäre Streams','Legendary streams')+'</h2><div class="wr-quotes">'+d.quotes.map(function(r){
+    var c=(r.clips||[]).slice().sort(function(a,b){return (b.views||0)-(a.views||0)})[0],u=c&&safeUrl(c.url),th=c&&c.thumb&&tSz(safeUrl(c.thumb),400,226);
+    return '<a class="wr-q"'+(u?' href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" data-wclip="'+esc(slugOf(u))+'" data-wr="'+esc(r.id)+'"':'')+'><span class="th">'+(th?'<img src="'+esc(th)+'" alt="" onerror="this.remove()">':'')+(u?'<u>▶</u>':'')+'</span><span class="tx"><small>'+esc(wrDay(+new Date(r.date+'T12:00:00')))+' · '+(r.clips||[]).length+' Clips</small><span class="d">'+esc(r.desc)+'</span></span></a>'}).join('')+'</div></div>');
   var nc=Object.keys(d.clippers).length;
   S.push('<div class="ws"><p class="kick">'+T('Danke','Thank you')+'</p><h2>'+T('Danke für ','Thanks for ')+y+' 💖</h2><div class="wr-big">'+(nc?'<div>'+wrN(nc)+'<small>'+T('Leute haben geclippt','people made clips')+'</small></div>':'')+'<div>'+wrN(d.clips.length)+'<small>'+T('Momente festgehalten','moments captured')+'</small></div><div>'+wrN(Math.round(d.min/60))+'<small>'+T('Stunden zusammen','hours together')+'</small></div></div>'+
     (d.topClippers.length?'<div class="wr-podium">'+d.topClippers.map(function(c,i){return '<div>'+['🥇','🥈','🥉'][i]+' <b>'+esc(c.k)+'</b> · '+c.n.toLocaleString(LOC)+' Clips</div>'}).join('')+'</div>':'')+
@@ -4042,20 +4083,31 @@ function wrapShow(i){
   setTimeout(function(){st.querySelectorAll('.bar i[data-w]').forEach(function(b){b.style.width=b.dataset.w+'%'})},60);
   if(st.querySelector('[data-wmap]'))setTimeout(function(){wrapMap(wrapCalc(WR.y))},80);
 }
+// Karte der Ausflüge: ein Kreis je Stadt (Zahl = Streams), nahe Städte werden je Zoom zusammengefasst, herangezoomt sieht man die echten Routen
 function wrapMap(d){
   var el=$('#wr-map');if(!el||WR.map)return;
   var m=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false});m.attributionControl.setPrefix(false);WR.map=m;
   m.createPane('base');m.getPane('base').style.zIndex=150;
   loadGeo(function(G){if(WR.map===m)L.geoJSON(G,{pane:'base',interactive:false,style:function(){return {color:'#8c7a92',weight:.8,opacity:.55,fillColor:'#24142a',fillOpacity:1}}}).addTo(m)});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'osm-dark',attribution:'© OpenStreetMap'}).addTo(m);
-  var pts=[[HOME.lat,HOME.lng]];
-  L.marker([HOME.lat,HOME.lng],{icon:L.divIcon({className:'',html:'<div style="font-size:30px;filter:drop-shadow(0 2px 4px #000)">🏰</div>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(m).bindTooltip('Naschii´s Castle · '+d.home+' Streams',{direction:'top',offset:[0,-14]});
-  d.places.forEach(function(p){var ll=[p.l.lat,p.l.lng];pts.push(ll);
-    L.circleMarker(ll,{radius:9,color:'#fff',weight:2,fillColor:'#f5a9d6',fillOpacity:1}).addTo(m).bindTooltip(esc(p.l.name)+' · '+p.rs.length+' Stream'+(p.rs.length>1?'s':''),{permanent:true,direction:'top',offset:[0,-8]});
-    L.polyline([[HOME.lat,HOME.lng],ll],{color:'#f5a9d6',weight:2.5,dashArray:'6 7',opacity:.9}).addTo(m)});
-  m.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:7,animate:false});
-  // kleine Reise: vom Castle zu jedem Ort und zurück zur Übersicht
-  if(!reduceMotion&&d.places.length){var k=0,hop=function(){if(WR.map!==m)return;if(k<d.places.length){m.flyTo([d.places[k].l.lat,d.places[k].l.lng],9,{duration:1.6});k++;setTimeout(hop,2600)}else m.flyToBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:7,duration:1.4})};setTimeout(hop,900)}
+  var all=L.latLngBounds(d.places.map(function(p){return [p.lat,p.lng]})),lay=L.layerGroup().addTo(m),btns=document.querySelectorAll('.wr-pl button');
+  var bnd=function(p){var b=L.latLngBounds([[p.lat,p.lng]]);p.rs.forEach(function(r){if(hasRoute(r))r.points.forEach(function(q){b.extend(q)})});return b};
+  d.places.forEach(function(p){p.rs.forEach(function(r){if(hasRoute(r))L.polyline(segsOf(r.points,r.breaks),{color:'#ffb86b',weight:3,opacity:.75,interactive:false}).addTo(m)})});
+  var mark=function(i){btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)})};
+  var go=function(b,z){m.flyToBounds(b,{padding:[36,36],maxZoom:z,duration:reduceMotion?0:1.2,animate:!reduceMotion})};
+  var home=function(anim){mark(-1);if(anim)go(all,9);else m.fitBounds(all,{padding:[36,36],maxZoom:9,animate:false})};
+  function draw(){
+    lay.clearLayers();var z=m.getZoom(),out=d.places.map(function(p,i){var n=p.rs.length;return {ps:[i],n:n,p:m.project([p.lat,p.lng],z)}}),size=function(n){return n>9?38:30};
+    for(var again=true;again;){again=false;
+      for(var i=0;i<out.length&&!again;i++)for(var j=i+1;j<out.length;j++){var a=out[i],b=out[j];if(a.p.distanceTo(b.p)>=(size(a.n)+size(b.n))/2+4)continue;
+        var n=a.n+b.n;a.p=L.point((a.p.x*a.n+b.p.x*b.n)/n,(a.p.y*a.n+b.p.y*b.n)/n);a.n=n;a.ps=a.ps.concat(b.ps);out.splice(j,1);again=true;break}}
+    out.forEach(function(x){var s=size(x.n),t=x.ps.map(function(i){return d.places[i].name}).join(', ');
+      L.marker(m.unproject(x.p,z),{title:t,icon:L.divIcon({className:'',html:'<div class="wr-dot'+(x.ps.length>1?' multi':'')+'">'+x.n+'</div>',iconSize:[s,s],iconAnchor:[s/2,s/2]})}).addTo(lay)
+        .on('click',function(){if(x.ps.length>1){mark(-1);go(L.latLngBounds(x.ps.map(function(i){return [d.places[i].lat,d.places[i].lng]})),11)}else pick(x.ps[0])})})}
+  function pick(i){mark(i);go(bnd(d.places[i]),14)}
+  WR.pick=pick;
+  var C=L.Control.extend({options:{position:'topright'},onAdd:function(){var b=L.DomUtil.create('button','wr-all');b.type='button';b.textContent=T('Alle zeigen','Show all');L.DomEvent.disableClickPropagation(b);b.onclick=function(){home(true)};return b}});
+  m.addControl(new C());m.on('zoomend',draw);home(false);draw();
 }
 (function(){
   var w=$('#wrap');
@@ -4066,6 +4118,7 @@ function wrapMap(d){
     if(t.id==='wr-next'){wrapShow(WR.i+1);return}
     if(t.dataset.wi!=null){wrapShow(+t.dataset.wi);return}
     if(t.dataset.wgo!=null){wrapShow(+t.dataset.wgo);return}
+    if(t.dataset.wpl!=null){if(WR.map)WR.pick(+t.dataset.wpl);return}
     if(t.dataset.wclip&&e.button===0&&!e.ctrlKey&&!e.metaKey){e.preventDefault();var r=byId(t.dataset.wr),c=r&&(r.clips||[]).find(function(c){return slugOf(c.url)===t.dataset.wclip});if(c)openPlayer([c],0,r)}
   });
   document.addEventListener('keydown',function(e){
