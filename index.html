@@ -3903,8 +3903,8 @@ var WRAP_PUBLIC={2025:1,2026:1};
 // Ab 2025 jedes Jahr; das laufende Jahr gibt es ab 1. Dezember als Vorschau (Stand heute), davor als „Coming soon“
 var WRAP_NOW=new Date().getFullYear(),WRAP_YEARS=[],WRAP_SOON=[];
 (function(){for(var y=2025;y<WRAP_NOW;y++)WRAP_YEARS.push(y);(new Date().getMonth()===11?WRAP_YEARS:WRAP_SOON).push(WRAP_NOW)})();
-// Fester Stichtag je Jahr (MM-TT): Der Rückblick zählt bis einschließlich dieses Tages und ist danach keine Vorschau mehr
-var WRAP_END={2026:'12-29'};
+// Optionaler Stichtag je Jahr (MM-TT), leer = ganzes Jahr: Der Rückblick zählt bis einschließlich dieses Tages und ist danach keine Vorschau mehr
+var WRAP_END={};
 function wrapPreview(y){return y===WRAP_NOW&&!(WRAP_END[y]&&new Date()>new Date(y+'-'+WRAP_END[y]+'T23:59:59'))}
 // „Köln, Gamescom (Koelnmesse)“ → Stadt „Köln“, Anlass „Gamescom“
 function wrPlace(n){var p=String(n).split(', ');return {city:p[0],sub:p.slice(1).join(', ').replace(/\s*\(.*\)$/,'')}}
